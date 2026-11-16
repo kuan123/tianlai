@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+/* 拉出拉手：胶囊随主窗主题换肤（浅=白底深字 / 深=深底浅字），左侧圆角贴屏幕右缘；
+   主题随主窗：URL ?theme= 创建期同步应用（防闪白），运行期切换由主进程 app:theme 广播 */
+:root{--chip:rgba(255,255,255,.94);--chip-hover:rgba(42,171,71,.95);--fg:#3A3F49}
+html.dark{--chip:rgba(38,43,51,.9);--fg:#E4E5E9}
+html,body{height:100%;background:transparent;overflow:hidden}
+.pill{
+  width:100%;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  cursor:pointer;user-select:none;
+  background:var(--chip);
+  border-radius:8px 0 0 8px;
+  color:var(--fg);
+  font-family:"Segoe UI","Microsoft YaHei",sans-serif;
+  box-shadow:-2px 0 8px rgba(0,0,0,.2);
+  transition:background .15s,transform .1s;
+}
+.pill:hover{background:var(--chip-hover)}
+.pill:active{transform:translateX(-2px)}
+.pill svg{width:11px;height:11px;fill:currentColor;flex:none}
+.pill .label{writing-mode:vertical-rl;font-size:11px;font-weight:600;letter-spacing:0}
+</style>
+</head>
+<body>
+<div class="pill" id="pill" title="点击拉出虚拟形象">
+  <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+  <span class="label" id="label">虚拟形象</span>
+</div>
+<script>
+const {ipcRenderer}=require('electron');
+/* 语言随主窗：URL ?lang= 创建期确定（zh 缺省）；初始文案走 URL ?label=（唤起{角色名}），
+   之后经 avatarPullout:label 运行时刷新（角色切换/改名/窗口复用重新 show） */
+const params=new URLSearchParams(location.search);
+const isEn=params.get('lang')==='en';
+/* 主题随主窗：URL ?theme= 创建期同步应用，运行期切换由 app:theme 广播 */
+if(params.get('theme')==='dark')document.documentElement.classList.add('dark');
+ipcRenderer.on('app:theme',(_e,t)=>{document.documentElement.classList.toggle('dark',t==='dark')});
+const setLabel=(text)=>{document.getElementById('label').textContent=text};
+setLabel(params.get('label')||(isEn?'Avatar':'虚拟形象'));
+ipcRenderer.on('avatarPullout:label',(_e,text)=>setLabel(text));
+const pill=document.getElementById('pill');
+pill.title=isEn?'Click to bring the avatar back / drag to move':'点击拉出虚拟形象 / 上下拖动调整位置';
+/* 点击=召回虚拟形象；按住上下拖动=移动拉手位置（位移超阈值不算点击） */
+let dragging=false,startY=0,moved=false;
+pill.addEventListener('mousedown',(e)=>{
+  if(e.button!==0)return;
+  dragging=true;moved=false;startY=e.screenY;
+  ipcRenderer.send('avatarPullout:dragStart',e.screenY);
+});
+window.addEventListener('mousemove',(e)=>{
+  if(!dragging)return;
+  const dy=e.screenY-startY;
+  if(Math.abs(dy)>3)moved=true;
+  ipcRenderer.send('avatarPullout:dragMove',dy);
+});
+window.addEventListener('mouseup',()=>{
+  if(!dragging)return;
+  dragging=false;
+  ipcRenderer.send('avatarPullout:dragEnd');
+});
+pill.addEventListener('click',()=>{if(!moved)ipcRenderer.send('avatarPullout:click')});
+</script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+/* 双主题变量：浅色缺省，html.dark 覆盖为深色档（对齐主窗 claude 深色令牌） */
+:root{
+  --bg:#fff;--wrap-border:#CDD2D9;--head-bg:#F7F8FA;--head-border:#E8EAED;
+  --title:#5B6472;--accent:#2AAB47;
+  --icon:#8A919C;--icon-hover-bg:#E9EBEF;--icon-hover:#5B6472;
+  --input-bg:#fff;--input-border:#DCDFE4;--input-text:#262B33;
+  --scrollbar:#D6DAE0;--text:#262B33;
+  --muted:#A3AAB5;--muted-2:#B3B9C2;
+  --item-hover:#F2F7F3;--item-sel:#E9F3EB;
+  --act:#8A919C;--act-hover-bg:#E1E6EA;--act-hover:#5B6472;
+  --btn-bg:#fff;--btn-border:#DCDFE4;--btn-text:#4A5260;--btn-hover-border:#C3C8D0;--btn-hover-bg:#FAFBFC;
+}
+html.dark{
+  --bg:#1A1D27;--wrap-border:#2A2E38;--head-bg:#151820;--head-border:#2A2E38;
+  --title:#8B8FA3;--accent:#2AAB47;
+  --icon:#8B8FA3;--icon-hover-bg:#242830;--icon-hover:#E4E5E9;
+  --input-bg:#0C0E14;--input-border:#2A2E38;--input-text:#E4E5E9;
+  --scrollbar:#2A2E38;--text:#E4E5E9;
+  --muted:#8B8FA3;--muted-2:#5F6474;
+  --item-hover:rgba(42,171,71,.10);--item-sel:rgba(42,171,71,.16);
+  --act:#8B8FA3;--act-hover-bg:#242830;--act-hover:#E4E5E9;
+  --btn-bg:#1A1D27;--btn-border:#2A2E38;--btn-text:#C6C9D4;--btn-hover-border:#3A4050;--btn-hover-bg:#242830;
+}
+html,body{height:100%;background:var(--bg);overflow:hidden}
+/* 整窗描边：frameless 无系统边框，1px 灰边与底层软件区分边界 */
+.wrap{display:flex;flex-direction:column;height:100%;font-family:"Segoe UI","Microsoft YaHei",sans-serif;border:1px solid var(--wrap-border);background:var(--bg)}
+/* 顶栏：浅灰底 + 搜索框 + 关闭；拖动区（输入框/按钮禁拖） */
+.head{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;-webkit-app-region:drag;background:var(--head-bg);border-bottom:1px solid var(--head-border)}
+.head .title{font-size:13px;font-weight:600;color:var(--title);letter-spacing:1px;white-space:nowrap}
+.head .title::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:1px}
+.search{flex:1;position:relative;-webkit-app-region:no-drag}
+.search svg{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:13px;height:13px;fill:var(--muted);pointer-events:none}
+.search input{width:100%;border:1px solid var(--input-border);border-radius:7px;background:var(--input-bg);padding:5px 10px 5px 26px;font-size:13px;color:var(--input-text);outline:none}
+.search input:focus{border-color:var(--accent)}
+.icon-btn{width:28px;height:28px;border:none;border-radius:7px;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--icon);transition:background .15s,color .15s;-webkit-app-region:no-drag;flex:none}
+.icon-btn:hover{background:var(--icon-hover-bg);color:var(--icon-hover)}
+.icon-btn svg{width:15px;height:15px;fill:currentColor}
+/* 列表 */
+.list{flex:1;overflow-y:auto;padding:6px}
+.list::-webkit-scrollbar{width:8px}
+.list::-webkit-scrollbar-thumb{background:var(--scrollbar);border-radius:4px}
+.item{display:flex;align-items:stretch;gap:6px;padding:8px 8px 8px 10px;border-radius:8px;cursor:pointer;transition:background .12s}
+.item:hover,.item.sel{background:var(--item-hover)}
+.item.sel:hover{background:var(--item-sel)}
+.item-main{flex:1;min-width:0}
+.preview{font-size:13px;line-height:1.5;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all}
+.meta{margin-top:3px;font-size:11px;color:var(--muted);display:flex;gap:8px;font-variant-numeric:tabular-nums}
+.meta .pin-tag{color:var(--accent)}
+.acts{display:flex;align-items:center;gap:2px;opacity:0;transition:opacity .12s}
+.item:hover .acts,.item.sel .acts{opacity:1}
+.act{width:24px;height:24px;border:none;border-radius:6px;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--act)}
+.act:hover{background:var(--act-hover-bg);color:var(--act-hover)}
+.act svg{width:13px;height:13px;fill:currentColor}
+.act.pinned{color:var(--accent)}
+.act.pinned:hover{background:rgba(42,171,71,.12);color:#239A3E}
+.empty{flex:1;display:flex;align-items:center;justify-content:center;color:var(--muted-2);font-size:13px}
+/* 底部动作条 */
+.foot{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--head-bg);border-top:1px solid var(--head-border);-webkit-app-region:no-drag}
+.count{font-size:11px;color:var(--muted);margin-right:auto;font-variant-numeric:tabular-nums}
+.btn{border:1px solid var(--btn-border);background:var(--btn-bg);border-radius:7px;padding:5px 14px;font-size:13px;cursor:pointer;color:var(--btn-text);transition:all .15s}
+.btn:hover{border-color:var(--btn-hover-border);background:var(--btn-hover-bg)}
+.btn.danger-confirm{background:#DC2626;border-color:#DC2626;color:#fff}
+/* 提示：深色胶囊浮在列表上方（双主题通用） */
+.hint{position:absolute;left:50%;transform:translateX(-50%);bottom:58px;padding:4px 14px;border-radius:999px;background:rgba(38,43,51,.85);color:#fff;font-size:12px;pointer-events:none;opacity:0;transition:opacity .25s;z-index:5}
+.hint.show{opacity:1}
+</style>
+<script>
+/* 主题随主窗：URL ?theme= 创建期同步应用（防闪白）；运行期切换由主进程 app:theme 广播 */
+if(new URLSearchParams(location.search).get('theme')==='dark')document.documentElement.classList.add('dark');
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <span class="title">剪贴板历史</span>
+    <div class="search">
+      <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 001.48-5.34c-.47-2.78-2.79-5-5.59-5.34a6.505 6.505 0 00-7.27 7.27c.34 2.8 2.56 5.12 5.34 5.59a6.5 6.5 0 005.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      <input id="q" placeholder="搜索…（回车复制第一条，↑↓选择）" spellcheck="false"/>
+    </div>
+    <button class="icon-btn" id="closeBtn" title="收起 (Esc)"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+  </div>
+  <div class="list" id="list"></div>
+  <div class="empty" id="empty" style="display:none">暂无剪贴板历史，先复制点什么试试</div>
+  <div class="hint" id="hint"></div>
+  <div class="foot">
+    <span class="count" id="count">0 条</span>
+    <button class="btn" id="clear">清空历史</button>
+  </div>
+</div>
+<script>
+const {ipcRenderer}=require('electron');
+/* 右键非编辑区 → 原生功能菜单（featureHubManager 统一分发，同各小窗一致）；搜索框保留原生菜单 */
+document.addEventListener('contextmenu',(e)=>{
+  const t=e.target;
+  if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+  e.preventDefault();
+  ipcRenderer.send('featureHub:featureMenu');
+});
+const listEl=document.getElementById('list'),qEl=document.getElementById('q'),countEl=document.getElementById('count'),
+      emptyEl=document.getElementById('empty'),hint=document.getElementById('hint'),clearBtn=document.getElementById('clear');
+let items=[],selIndex=0,hintTimer=null,searchTimer=null,clearArmed=false,clearTimer=null;
+
+const showHint=(t)=>{hint.textContent=t;hint.classList.add('show');if(hintTimer)clearTimeout(hintTimer);hintTimer=setTimeout(()=>hint.classList.remove('show'),1600)};
+const fmtTime=(ts)=>{
+  const diff=Date.now()-ts;
+  if(diff<60*1000)return '刚刚';
+  if(diff<3600*1000)return Math.floor(diff/60000)+' 分钟前';
+  if(diff<24*3600*1000)return Math.floor(diff/3600000)+' 小时前';
+  const d=new Date(ts),now=new Date();
+  const md=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),
+        hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  return d.getFullYear()===now.getFullYear()?md+' '+hm:d.getFullYear()+'-'+md+' '+hm;
+};
+
+async function refresh(){
+  try{
+    items=await ipcRenderer.invoke('clipboardHistory:list',qEl.value.trim(),200);
+    if(selIndex>=items.length)selIndex=0;
+    render();
+  }catch(err){console.error('[ClipboardHistory] list failed:',err)}
+}
+
+function render(){
+  countEl.textContent=items.length+(items.length>=200?'+':'')+' 条';
+  emptyEl.style.display=items.length?'none':'flex';
+  listEl.style.display=items.length?'block':'none';
+  listEl.innerHTML='';
+  items.forEach((it,i)=>{
+    const row=document.createElement('div');
+    row.className='item'+(i===selIndex?' sel':'');
+    const main=document.createElement('div');main.className='item-main';
+    const pv=document.createElement('div');pv.className='preview';pv.textContent=it.preview||'（空白）';
+    const meta=document.createElement('div');meta.className='meta';
+    const time=document.createElement('span');time.textContent=fmtTime(it.updatedAt);
+    const len=document.createElement('span');len.textContent=it.length+' 字';
+    const used=document.createElement('span');used.textContent='用过 '+it.useCount+' 次';
+    meta.append(time,len,used);
+    if(it.pinned){const p=document.createElement('span');p.className='pin-tag';p.textContent='已置顶';meta.append(p)}
+    main.append(pv,meta);
+    const acts=document.createElement('div');acts.className='acts';
+    const pin=document.createElement('button');pin.className='act'+(it.pinned?' pinned':'');
+    pin.title=it.pinned?'取消置顶':'置顶（豁免清空与容量清理）';
+    pin.innerHTML='<svg viewBox="0 0 24 24"><path d="M16 9V4h1c.55 0 1-.45 1-1s-.45-1-1-1H7c-.55 0-1 .45-1 1s.45 1 1 1h1v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3z"/></svg>';
+    pin.addEventListener('click',(e)=>{e.stopPropagation();void togglePin(it.id)});
+    const del=document.createElement('button');del.className='act';del.title='删除';
+    del.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>';
+    del.addEventListener('click',(e)=>{e.stopPropagation();void remove(it.id)});
+    acts.append(pin,del);
+    row.append(main,acts);
+    row.addEventListener('click',()=>{void copyAndHide(it)});
+    row.addEventListener('mousemove',()=>{if(selIndex!==i){selIndex=i;paintSel()}});
+    listEl.append(row);
+  });
+}
+
+function paintSel(){
+  listEl.querySelectorAll('.item').forEach((el,i)=>el.classList.toggle('sel',i===selIndex));
+}
+
+/** 复制回剪贴板并收起面板（用户随后 Ctrl+V 粘贴，对齐 Win+V 心智） */
+async function copyAndHide(it){
+  try{
+    const r=await ipcRenderer.invoke('clipboardHistory:copy',it.id);
+    if(!r||!r.success){showHint('复制失败');return}
+  }catch(err){showHint('复制失败');return}
+  ipcRenderer.send('clipboardHistory:hide');
+}
+
+async function togglePin(id){
+  try{await ipcRenderer.invoke('clipboardHistory:togglePin',id)}catch(err){}
+  await refresh();
+}
+
+async function remove(id){
+  try{await ipcRenderer.invoke('clipboardHistory:delete',id)}catch(err){}
+  await refresh();
+}
+
+/* 搜索：200ms 防抖；回车复制选中条，↑↓ 移动选中 */
+qEl.addEventListener('input',()=>{
+  if(searchTimer)clearTimeout(searchTimer);
+  searchTimer=setTimeout(()=>{selIndex=0;void refresh()},200);
+});
+qEl.addEventListener('keydown',(e)=>{
+  if(e.key==='Escape'){e.preventDefault();hideWindow()}
+  else if(e.key==='ArrowDown'){e.preventDefault();if(items.length){selIndex=Math.min(selIndex+1,items.length-1);paintSel()}}
+  else if(e.key==='ArrowUp'){e.preventDefault();if(items.length){selIndex=Math.max(selIndex-1,0);paintSel()}}
+  else if(e.key==='Enter'){e.preventDefault();if(items[selIndex])void copyAndHide(items[selIndex])}
+});
+document.addEventListener('keydown',(e)=>{
+  if(e.key==='Escape'){e.preventDefault();hideWindow()}
+});
+document.getElementById('closeBtn').addEventListener('click',hideWindow);
+function hideWindow(){ipcRenderer.send('clipboardHistory:hide')}
+
+/* 清空历史（保留置顶）：两步确认，避免误触 */
+clearBtn.addEventListener('click',async()=>{
+  if(!clearArmed){
+    clearArmed=true;clearBtn.textContent='确认清空？';clearBtn.classList.add('danger-confirm');
+    clearTimer=setTimeout(()=>{clearArmed=false;clearBtn.textContent='清空历史';clearBtn.classList.remove('danger-confirm')},2500);
+    return;
+  }
+  if(clearTimer)clearTimeout(clearTimer);
+  clearArmed=false;clearBtn.textContent='清空历史';clearBtn.classList.remove('danger-confirm');
+  try{
+    await ipcRenderer.invoke('clipboardHistory:clearAll');
+    showHint('已清空（置顶条目保留）');
+    await refresh();
+  }catch(err){showHint('清空失败')}
+});
+
+/* 唤起：清空搜索、刷新列表、聚焦搜索框 */
+ipcRenderer.on('clipboard:shown',()=>{
+  qEl.value='';selIndex=0;void refresh();qEl.focus();
+});
+/* 设置页清空后同步刷新（面板可能仍在显示） */
+ipcRenderer.on('clipboard:changed',()=>{void refresh()});
+/* 运行期主题切换：配置变更 / system 模式下 OS 明暗切换 */
+ipcRenderer.on('app:theme',(_,t)=>{document.documentElement.classList.toggle('dark',t==='dark')});
+/* 首次创建即显示：clipboard:shown 可能早于本脚本就绪而丢失，此处兜底 */
+void refresh();qEl.focus();
+</script>
+</body>
+</html>

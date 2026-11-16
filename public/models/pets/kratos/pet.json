@@ -1,0 +1,7 @@
+{
+  "id": "kratos",
+  "displayName": "Kratos",
+  "description": "A chibi original-era Spartan god warrior pet with chained blades and fierce expressions.",
+  "spritesheetPath": "spritesheet.webp",
+  "kind": "object"
+}

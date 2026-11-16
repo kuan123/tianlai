@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+/* 双主题变量：浅色缺省，html.dark 覆盖为深色档（对齐主窗 claude 深色令牌） */
+:root{
+  --bg:#fff;--wrap-border:#CDD2D9;--head-bg:#F7F8FA;--head-border:#E8EAED;
+  --title:#5B6472;--accent:#2AAB47;
+  --icon:#8A919C;--icon-hover-bg:#E9EBEF;--icon-hover:#5B6472;
+  --input-bg:#fff;--input-border:#DCDFE4;--input-text:#262B33;
+  --scrollbar:#D6DAE0;--text:#262B33;--text-soft:#3A414D;
+  --muted:#A3AAB5;--muted-2:#B3B9C2;
+  --item-hover:#F2F7F3;--item-sel:#E9F3EB;
+  --inset-bg:#F7FAF8;--inset-border:#E3EDE6;--inset-scrollbar:#C9D4CC;
+}
+html.dark{
+  --bg:#1A1D27;--wrap-border:#2A2E38;--head-bg:#151820;--head-border:#2A2E38;
+  --title:#8B8FA3;--accent:#2AAB47;
+  --icon:#8B8FA3;--icon-hover-bg:#242830;--icon-hover:#E4E5E9;
+  --input-bg:#0C0E14;--input-border:#2A2E38;--input-text:#E4E5E9;
+  --scrollbar:#2A2E38;--text:#E4E5E9;--text-soft:#C6C9D4;
+  --muted:#8B8FA3;--muted-2:#5F6474;
+  --item-hover:rgba(42,171,71,.10);--item-sel:rgba(42,171,71,.16);
+  --inset-bg:rgba(42,171,71,.08);--inset-border:rgba(42,171,71,.25);--inset-scrollbar:#2A2E38;
+}
+html,body{height:100%;background:var(--bg);overflow:hidden}
+/* 整窗描边：frameless 无系统边框，1px 灰边与底层软件区分边界 */
+.wrap{display:flex;flex-direction:column;height:100%;font-family:"Segoe UI","Microsoft YaHei",sans-serif;border:1px solid var(--wrap-border);background:var(--bg)}
+/* 顶栏：浅灰底 + 搜索框 + 关闭；拖动区（输入框/按钮禁拖） */
+.head{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;-webkit-app-region:drag;background:var(--head-bg);border-bottom:1px solid var(--head-border)}
+.head .title{font-size:13px;font-weight:600;color:var(--title);letter-spacing:1px;white-space:nowrap}
+.head .title::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:1px}
+.search{flex:1;position:relative;-webkit-app-region:no-drag}
+.search svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:14px;height:14px;fill:var(--muted);pointer-events:none}
+.search input{width:100%;border:1px solid var(--input-border);border-radius:7px;background:var(--input-bg);padding:6px 10px 6px 28px;font-size:13px;color:var(--input-text);outline:none}
+.search input:focus{border-color:var(--accent)}
+.icon-btn{width:28px;height:28px;border:none;border-radius:7px;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--icon);transition:background .15s,color .15s;-webkit-app-region:no-drag;flex:none}
+.icon-btn:hover{background:var(--icon-hover-bg);color:var(--icon-hover)}
+.icon-btn svg{width:15px;height:15px;fill:currentColor}
+/* 列表：唯一纯白区域 */
+.list{flex:1;overflow-y:auto;padding:6px}
+.list::-webkit-scrollbar{width:8px}
+.list::-webkit-scrollbar-thumb{background:var(--scrollbar);border-radius:4px}
+.group-head{display:flex;align-items:center;gap:6px;padding:8px 8px 4px;font-size:11px;font-weight:600;color:var(--icon);letter-spacing:1px}
+.group-head .n{font-weight:400;color:var(--muted-2)}
+.item{padding:8px 8px 8px 10px;border-radius:8px;cursor:pointer;transition:background .12s}
+.item:hover,.item.sel{background:var(--item-hover)}
+.item.sel:hover{background:var(--item-sel)}
+.item-main{min-width:0}
+.row1{display:flex;align-items:center;gap:7px}
+.badge{flex:none;font-size:11px;line-height:1;padding:3px 6px;border-radius:5px;color:#fff;letter-spacing:.5px}
+.t-command{background:#2563EB}.t-matter{background:#7C3AED}.t-voice{background:#2AAB47}
+.t-meeting{background:#EA580C}.t-note{background:#0D9488}.t-sticky{background:#B45309}
+.t-clipboard{background:#64748B}.t-report{background:#9333EA}
+
+.title-text{font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hint-text{margin-left:auto;flex:none;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.preview{margin-top:3px;font-size:13px;line-height:1.5;color:var(--text-soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all}
+.meta{margin-top:3px;font-size:11px;color:var(--muted);display:flex;gap:8px;font-variant-numeric:tabular-nums}
+/* 选中项行内展开全文（手风琴）：满足「看一眼」场景，约 9 行内滚动 */
+.full{display:none;margin-top:6px;padding:8px 10px;border-radius:6px;background:var(--inset-bg);border:1px solid var(--inset-border);font-size:12px;line-height:1.6;color:var(--text-soft);white-space:pre-wrap;word-break:break-all;max-height:170px;overflow-y:auto}
+.full::-webkit-scrollbar{width:6px}
+.full::-webkit-scrollbar-thumb{background:var(--inset-scrollbar);border-radius:3px}
+.item.expanded .full{display:block}
+mark{background:rgba(42,171,71,.18);color:inherit;border-radius:2px}
+/* 空库引导卡（onboarding：各入口实际生效快捷键） */
+.guide{margin:8px;padding:14px 16px;border-radius:10px;background:var(--head-bg);border:1px solid var(--head-border)}
+.guide h3{font-size:13px;color:var(--title);font-weight:600;margin-bottom:10px}
+.guide .g-row{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;color:var(--text-soft)}
+.guide .g-row .k{margin-left:auto;flex:none;font-size:11px;color:var(--accent);background:rgba(42,171,71,.08);border:1px solid rgba(42,171,71,.25);border-radius:6px;padding:2px 8px;font-variant-numeric:tabular-nums}
+.guide .g-tip{margin-top:10px;font-size:11px;color:var(--muted)}
+.empty{flex:1;display:flex;align-items:center;justify-content:center;color:var(--muted-2);font-size:13px}
+/* 底部动作条 */
+.foot{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--head-bg);border-top:1px solid var(--head-border);-webkit-app-region:no-drag}
+.count{font-size:11px;color:var(--muted);margin-right:auto;font-variant-numeric:tabular-nums}
+.keys{font-size:11px;color:var(--muted-2)}
+</style>
+<script>
+/* 主题随主窗：URL ?theme= 创建期同步应用（防闪白）；运行期切换由主进程 app:theme 广播 */
+if(new URLSearchParams(location.search).get('theme')==='dark')document.documentElement.classList.add('dark');
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <span class="title">全局搜索</span>
+    <div class="search">
+      <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 001.48-5.34c-.47-2.78-2.79-5-5.59-5.34a6.505 6.505 0 00-7.27 7.27c.34 2.8 2.56 5.12 5.34 5.59a6.5 6.5 0 005.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      <input id="q" placeholder="搜索语音、会议、便签、剪贴板、事项、周报…" spellcheck="false"/>
+    </div>
+    <button class="icon-btn" id="closeBtn" title="收起 (Esc)"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+  </div>
+  <div class="list" id="list"></div>
+  <div class="empty" id="empty" style="display:none">无结果</div>
+  <div class="foot">
+    <span class="count" id="count">输入关键词搜索全部记录</span>
+    <span class="keys">↑↓ 选择 · ↵ 执行 · Esc 收起</span>
+  </div>
+</div>
+<script>
+const {ipcRenderer}=require('electron');
+/* 右键非编辑区 → 原生功能菜单（featureHubManager 统一分发，同各小窗一致） */
+document.addEventListener('contextmenu',(e)=>{
+  const t=e.target;
+  if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+  e.preventDefault();
+  ipcRenderer.send('featureHub:featureMenu');
+});
+const listEl=document.getElementById('list'),qEl=document.getElementById('q'),countEl=document.getElementById('count'),emptyEl=document.getElementById('empty');
+let items=[],selIndex=0,searchTimer=null;
+let lastInfo={hasRecords:true,shortcuts:null};
+
+const TYPE_LABEL={command:'命令',matter:'事项',voice:'语音',meeting:'会议',note:'便签',sticky:'桌面便签',clipboard:'剪贴板',report:'周报'};
+const GROUP_LABEL={command:'命令',matter:'事项',voice:'语音',meeting:'会议',note:'便签',sticky:'桌面便签',clipboard:'剪贴板历史',report:'周报'};
+
+const escHtml=(s)=>String(s??'').replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/** HTML 转义后高亮命中片段（两侧同用转义文本匹配，防注入） */
+const hl=(s,q)=>{
+  const e=escHtml(s);
+  if(!q)return e;
+  const eq=escHtml(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  try{return e.replace(new RegExp(eq,'gi'),(m)=>'<mark>'+m+'</mark>')}catch(_){return e}
+};
+const fmtTime=(ts)=>{
+  if(!ts)return '';
+  const diff=Date.now()-ts;
+  if(diff<60*1000)return '刚刚';
+  if(diff<3600*1000)return Math.floor(diff/60000)+' 分钟前';
+  if(diff<24*3600*1000)return Math.floor(diff/3600000)+' 小时前';
+  const d=new Date(ts),now=new Date();
+  const md=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),
+        hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  return d.getFullYear()===now.getFullYear()?md+' '+hm:d.getFullYear()+'-'+md+' '+hm;
+};
+const fmtAccel=(a)=>a?a.replace(/Super/g,'Win').replace(/Control/g,'Ctrl').replace(/\+/g,' + '):'—';
+
+async function refresh(){
+  try{
+    const r=await ipcRenderer.invoke('palette:search',qEl.value.trim());
+    lastInfo={hasRecords:r?.hasRecords!==false,shortcuts:r?.shortcuts||null};
+    items=[];
+    (r?.groups||[]).forEach((g)=>{g.items.forEach((it)=>{items.push(it)})});
+    if(selIndex>=items.length)selIndex=0;
+    render(r);
+  }catch(err){console.error('[Palette] search failed:',err)}
+}
+
+function render(r){
+  const q=qEl.value.trim();
+  listEl.innerHTML='';
+  const hasContent=items.length>0;
+  emptyEl.style.display=hasContent?'none':'flex';
+  listEl.style.display=hasContent?'block':'none';
+  countEl.textContent=q
+    ?('共 '+(r?.total??items.length)+' 条命中')
+    :(items.length?items.length+' 个命令 · 输入关键词搜索全部记录':'输入关键词搜索全部记录');
+
+  // 空库引导卡：各入口实际生效快捷键（onboarding）
+  if(!q&&lastInfo.shortcuts&&!lastInfo.hasRecords){
+    const s=lastInfo.shortcuts,g=document.createElement('div');
+    g.className='guide';
+    g.innerHTML='<h3>还没有记录，从一句话开始</h3>'
+      +guideRow('说话输入（任意应用内）',s.voice)
+      +guideRow('会议模式（双通道转写）',s.meeting)
+      +guideRow('快记便签',s.note)
+      +guideRow('剪贴板历史',s.clipboard)
+      +'<div class="g-tip">说过的每句话都会自动归档，之后在这里随时找回</div>';
+    listEl.style.display='block';
+    listEl.append(g);
+  }
+  if(!hasContent&&!(!q&&lastInfo.shortcuts&&!lastInfo.hasRecords)){
+    emptyEl.textContent=q?'无结果，换个关键词试试':'暂无内容';
+    return;
+  }
+
+  const groups=r?.groups||[];
+  let idx=0;
+  groups.forEach((g)=>{
+    if(!g.items.length)return;
+    const gh=document.createElement('div');
+    gh.className='group-head';
+    gh.innerHTML=escHtml(GROUP_LABEL[g.type]||g.type)+(g.total>g.items.length?' <span class="n">'+g.items.length+'/'+g.total+'</span>':' <span class="n">'+g.total+'</span>');
+    listEl.append(gh);
+    g.items.forEach((it)=>{
+      const i=idx++;
+      const row=document.createElement('div');
+      row.className='item'+(i===selIndex?' sel expanded':'');
+      const main=document.createElement('div');main.className='item-main';
+      const row1=document.createElement('div');row1.className='row1';
+      const badge=document.createElement('span');badge.className='badge t-'+it.type;badge.textContent=TYPE_LABEL[it.type]||it.type;
+      row1.append(badge);
+      if(it.type==='command'){
+        const t=document.createElement('span');t.className='title-text';t.innerHTML=hl(it.title,q);
+        row1.append(t);
+        if(it.extra){const h=document.createElement('span');h.className='hint-text';h.textContent=fmtAccel(it.extra);row1.append(h)}
+      }else{
+        const t=document.createElement('span');t.className='title-text';t.innerHTML=hl(it.title||TYPE_LABEL[it.type],q);
+        row1.append(t);
+        const tm=document.createElement('span');tm.className='hint-text';tm.textContent=fmtTime(it.at);
+        row1.append(tm);
+      }
+      main.append(row1);
+      if(it.type!=='command'){
+        if(it.preview){
+          const pv=document.createElement('div');pv.className='preview';pv.innerHTML=hl(it.preview,q);main.append(pv);
+        }
+        const meta=document.createElement('div');meta.className='meta';
+        const len=document.createElement('span');len.textContent=(it.fullText?it.fullText.length:0)+' 字';
+        meta.append(len);
+        if(it.extra){const ex=document.createElement('span');ex.textContent=it.extra;meta.append(ex)}
+        main.append(meta);
+        const full=document.createElement('div');full.className='full';full.textContent=it.fullText||it.preview;
+        main.append(full);
+      }
+      row.append(main);
+      row.addEventListener('click',()=>{selIndex=i;void execute(it)});
+      row.addEventListener('mousemove',()=>{if(selIndex!==i){selIndex=i;paintSel()}});
+      listEl.append(row);
+    });
+  });
+}
+
+function paintSel(){
+  // 渲染顺序即 items 顺序，按 DOM 顺序对齐选中项
+  const els=listEl.querySelectorAll('.item');
+  els.forEach((el,i)=>{el.classList.toggle('sel',i===selIndex);el.classList.toggle('expanded',i===selIndex)});
+  if(els[selIndex])els[selIndex].scrollIntoView({block:'nearest'});
+}
+
+/** 执行选中条目：命令→分发 / 事项→打开主页 / 记录→复制全文，随后收起 */
+async function execute(it){
+  try{
+    if(it.type==='command'){
+      await ipcRenderer.invoke('palette:runCommand',it.id);
+    }else if(it.type==='matter'){
+      await ipcRenderer.invoke('palette:openMatter',it.id);
+    }else{
+      await ipcRenderer.invoke('palette:copy',it.fullText||it.preview);
+    }
+  }catch(err){console.error('[Palette] execute failed:',err)}
+  hideWindow();
+}
+
+/* 搜索：200ms 防抖；↑↓ 跨组移动、Enter 执行选中 */
+qEl.addEventListener('input',()=>{
+  if(searchTimer)clearTimeout(searchTimer);
+  searchTimer=setTimeout(()=>{selIndex=0;void refresh()},200);
+});
+qEl.addEventListener('keydown',(e)=>{
+  if(e.key==='Escape'){e.preventDefault();hideWindow()}
+  else if(e.key==='ArrowDown'){e.preventDefault();if(items.length){selIndex=Math.min(selIndex+1,items.length-1);paintSel()}}
+  else if(e.key==='ArrowUp'){e.preventDefault();if(items.length){selIndex=Math.max(selIndex-1,0);paintSel()}}
+  else if(e.key==='Enter'){e.preventDefault();if(items[selIndex])void execute(items[selIndex])}
+});
+document.addEventListener('keydown',(e)=>{
+  if(e.key==='Escape'){e.preventDefault();hideWindow()}
+});
+document.getElementById('closeBtn').addEventListener('click',hideWindow);
+function hideWindow(){ipcRenderer.send('palette:hide')}
+
+function guideRow(name,accel){
+  return '<div class="g-row"><span>'+escHtml(name)+'</span><span class="k">'+escHtml(fmtAccel(accel))+'</span></div>';
+}
+
+/* 唤起：清空搜索、刷新、聚焦搜索框 */
+ipcRenderer.on('palette:shown',()=>{
+  qEl.value='';selIndex=0;void refresh();qEl.focus();
+});
+/* 运行期主题切换：配置变更 / system 模式下 OS 明暗切换 */
+ipcRenderer.on('app:theme',(_,t)=>{document.documentElement.classList.toggle('dark',t==='dark')});
+/* 首次创建即显示：palette:shown 可能早于本脚本就绪而丢失，此处兜底 */
+void refresh();qEl.focus();
+</script>
+</body>
+</html>

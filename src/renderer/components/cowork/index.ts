@@ -1,0 +1,4 @@
+export { default as CoworkView, type CoworkViewProps } from './CoworkView';
+export { default as CoworkPromptInput } from './CoworkPromptInput';
+export { default as CoworkPermissionModal } from './CoworkPermissionModal';
+export { default as FolderSelectorPopover } from './FolderSelectorPopover';

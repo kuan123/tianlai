@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+/* 双主题变量：浅色缺省，html.dark 覆盖为深色档（对齐主窗 claude 深色令牌） */
+:root{
+  --bg:#fff;--wrap-border:#CDD2D9;--head-bg:#F7F8FA;--head-border:#E8EAED;
+  --title:#5B6472;--accent:#2AAB47;
+  --icon:#8A919C;--icon-hover-bg:#E9EBEF;--icon-hover:#5B6472;
+  --scrollbar:#D6DAE0;
+  --card-border:#E8EAED;--card-hover-bg:#F7FBF8;
+  --card-title:#262B33;--desc:#6B7280;
+  --keycap:#5B6472;--keycap-bg:#F2F3F5;--keycap-border:#E1E4E8;
+  --muted:#A3AAB5;--muted-2:#B3B9C2;
+}
+html.dark{
+  --bg:#1A1D27;--wrap-border:#2A2E38;--head-bg:#151820;--head-border:#2A2E38;
+  --title:#8B8FA3;--accent:#2AAB47;
+  --icon:#8B8FA3;--icon-hover-bg:#242830;--icon-hover:#E4E5E9;
+  --scrollbar:#2A2E38;
+  --card-border:#2A2E38;--card-hover-bg:rgba(42,171,71,.08);
+  --card-title:#E4E5E9;--desc:#8B8FA3;
+  --keycap:#8B8FA3;--keycap-bg:#242830;--keycap-border:#2A2E38;
+  --muted:#8B8FA3;--muted-2:#5F6474;
+}
+html,body{height:100%;background:var(--bg);overflow:hidden}
+/* 整窗描边：frameless 无系统边框，1px 灰边与底层软件区分边界 */
+.wrap{display:flex;flex-direction:column;height:100%;font-family:"Segoe UI","Microsoft YaHei",sans-serif;border:1px solid var(--wrap-border);background:var(--bg)}
+/* 顶栏：浅灰底 + 标题 + 关闭；拖动区（按钮禁拖） */
+.head{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;-webkit-app-region:drag;background:var(--head-bg);border-bottom:1px solid var(--head-border)}
+.head .title{font-size:13px;font-weight:600;color:var(--title);letter-spacing:1px;white-space:nowrap}
+.head .title::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:1px}
+.head .subtitle{font-size:11px;color:var(--muted);margin-left:2px}
+.icon-btn{width:28px;height:28px;border:none;border-radius:7px;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--icon);transition:background .15s,color .15s;-webkit-app-region:no-drag;flex:none;margin-left:auto}
+.icon-btn:hover{background:var(--icon-hover-bg);color:var(--icon-hover)}
+.icon-btn svg{width:15px;height:15px;fill:currentColor}
+/* 卡片网格：2 列 x 3 行 */
+.grid{flex:1;overflow-y:auto;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.grid::-webkit-scrollbar{width:8px}
+.grid::-webkit-scrollbar-thumb{background:var(--scrollbar);border-radius:4px}
+.card{border:1px solid var(--card-border);border-radius:12px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:border-color .12s,background .12s}
+.card:hover,.card.sel{border-color:var(--accent);background:var(--card-hover-bg)}
+.icon-row{display:flex;align-items:center;gap:10px;min-width:0}
+.icon-chip{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none}
+.icon-chip svg{width:17px;height:17px;fill:#fff}
+.card-title{font-size:13.5px;font-weight:600;color:var(--card-title);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.keycap{margin-left:auto;flex:none;font-size:11px;color:var(--keycap);background:var(--keycap-bg);border:1px solid var(--keycap-border);border-radius:6px;padding:2px 8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.desc{font-size:12px;line-height:1.55;color:var(--desc);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* 底部动作条 */
+.foot{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--head-bg);border-top:1px solid var(--head-border);-webkit-app-region:no-drag}
+.foot .keys{font-size:11px;color:var(--muted-2);margin-left:auto}
+.foot .count{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+</style>
+<script>
+/* 主题随主窗：URL ?theme= 创建期同步应用（防闪白）；运行期切换由主进程 app:theme 广播 */
+if(new URLSearchParams(location.search).get('theme')==='dark')document.documentElement.classList.add('dark');
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <span class="title">功能列表</span>
+    <span class="subtitle">点击卡片即可使用对应功能</span>
+    <button class="icon-btn" id="closeBtn" title="收起 (Esc)"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="foot">
+    <span class="count" id="count"></span>
+    <span class="keys">↑↓←→ 选择 · ↵ 打开 · Esc 收起</span>
+  </div>
+</div>
+<script>
+const {ipcRenderer}=require('electron');
+const gridEl=document.getElementById('grid'),countEl=document.getElementById('count');
+let features=[],selIndex=0;
+
+/* 卡片图标（heroicons solid 风格，白色填充置于彩色芯片上） */
+const ICONS={
+  'voice-input':'<svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 00-3 3v5a3 3 0 006 0V6a3 3 0 00-3-3zM19 11a1 1 0 10-2 0 5 5 0 01-10 0 1 1 0 10-2 0 7 7 0 006 6.93V20H9a1 1 0 100 2h6a1 1 0 100-2h-2v-2.07A7 7 0 0019 11z"/></svg>',
+  'toggle-meeting':'<svg viewBox="0 0 24 24"><path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM16 18v-3a5.97 5.97 0 00-1.5-4A3.99 3.99 0 0118 9v1a2 2 0 012 2v6h-4z"/></svg>',
+  'toggle-voice-mode':'<svg viewBox="0 0 24 24"><path d="M1.5 4.5a3 3 0 0 1 3-3h1.372c.86 0 1.61.586 1.819 1.42l1.105 4.423a1.875 1.875 0 0 1-.694 1.955l-1.293.97c-.135.101-.164.249-.126.352a11.285 11.285 0 0 0 6.697 6.697c.103.038.25.009.352-.126l.97-1.293a1.875 1.875 0 0 1 1.955-.694l4.423 1.105c.834.209 1.42.959 1.42 1.82V19.5a3 3 0 0 1-3 3h-2.25C8.552 22.5 1.5 15.448 1.5 6.75V4.5Z"/></svg>',
+  'new-note':'<svg viewBox="0 0 24 24"><path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/></svg>',
+  'clipboard-panel':'<svg viewBox="0 0 24 24"><path d="M16 4h-2a2 2 0 00-2-2h-4a2 2 0 00-2 2H4a1 1 0 00-1 1v14a1 1 0 001 1h12a1 1 0 001-1V5a1 1 0 00-1-1zM8 4h4v2H8V4zM7 9h6v2H7V9zm0 4h6v2H7v-2z"/></svg>',
+  'palette-search':'<svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 001.48-5.34c-.47-2.78-2.79-5-5.59-5.34a6.505 6.505 0 00-7.27 7.27c.34 2.8 2.56 5.12 5.34 5.59a6.5 6.5 0 005.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>',
+  'open-home':'<svg viewBox="0 0 24 24"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>'
+};
+/* 图标芯片配色（对齐全局搜索面板各类型徽标色） */
+const COLORS={
+  'voice-input':'#2AAB47','toggle-meeting':'#EA580C','toggle-voice-mode':'#059669','new-note':'#0D9488',
+  'clipboard-panel':'#64748B','palette-search':'#2563EB','open-home':'#7C3AED'
+};
+
+const escHtml=(s)=>String(s??'').replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtAccel=(a)=>a?a.replace(/Super/g,'Win').replace(/Control/g,'Ctrl').replace(/\+/g,' + '):'';
+
+async function loadFeatures(){
+  try{
+    const r=await ipcRenderer.invoke('featureHub:getFeatures');
+    features=Array.isArray(r)?r:[];
+    if(selIndex>=features.length)selIndex=0;
+    render();
+  }catch(err){console.error('[FeatureHub] load features failed:',err)}
+}
+
+function render(){
+  gridEl.innerHTML='';
+  countEl.textContent=features.length?features.length+' 个功能':'';
+  features.forEach((f,i)=>{
+    const card=document.createElement('div');
+    card.className='card'+(i===selIndex?' sel':'');
+    card.innerHTML='<div class="icon-row">'
+      +'<span class="icon-chip" style="background:'+(COLORS[f.id]||'#2AAB47')+'">'+(ICONS[f.id]||'')+'</span>'
+      +'<span class="card-title">'+escHtml(f.title)+'</span>'
+      +(f.shortcut?'<span class="keycap">'+escHtml(fmtAccel(f.shortcut))+'</span>':'')
+      +'</div>'
+      +'<div class="desc">'+escHtml(f.desc)+'</div>';
+    card.addEventListener('click',()=>{selIndex=i;void execute(f)});
+    card.addEventListener('mousemove',()=>{if(selIndex!==i){selIndex=i;paintSel()}});
+    gridEl.append(card);
+  });
+}
+
+function paintSel(){
+  const els=gridEl.querySelectorAll('.card');
+  els.forEach((el,i)=>el.classList.toggle('sel',i===selIndex));
+  if(els[selIndex])els[selIndex].scrollIntoView({block:'nearest'});
+}
+
+/** 触发功能（行为同按下各自快捷键），随后收起面板 */
+async function execute(f){
+  try{
+    await ipcRenderer.invoke('featureHub:runFeature',f.id);
+  }catch(err){console.error('[FeatureHub] run feature failed:',err)}
+  hideWindow();
+}
+
+/* 键盘：2 列网格 → 左右 ±1、上下 ±2；Enter 打开；Esc 收起 */
+function move(d){
+  if(!features.length)return;
+  const i=Math.min(Math.max(selIndex+d,0),features.length-1);
+  if(i!==selIndex){selIndex=i;paintSel()}
+}
+document.addEventListener('keydown',(e)=>{
+  if(e.key==='Escape'){e.preventDefault();hideWindow()}
+  else if(e.key==='ArrowRight'){e.preventDefault();move(1)}
+  else if(e.key==='ArrowLeft'){e.preventDefault();move(-1)}
+  else if(e.key==='ArrowDown'){e.preventDefault();move(2)}
+  else if(e.key==='ArrowUp'){e.preventDefault();move(-2)}
+  else if(e.key==='Enter'){e.preventDefault();if(features[selIndex])void execute(features[selIndex])}
+});
+document.getElementById('closeBtn').addEventListener('click',hideWindow);
+function hideWindow(){ipcRenderer.send('featureHub:hide')}
+
+/* 右键非编辑区 → 原生功能菜单（与各小窗一致） */
+document.addEventListener('contextmenu',(e)=>{
+  const t=e.target;
+  if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+  e.preventDefault();
+  ipcRenderer.send('featureHub:featureMenu');
+});
+
+/* 唤起：重取功能清单（会议标题随录音状态动态）、选中归零 */
+ipcRenderer.on('featureHub:shown',()=>{
+  selIndex=0;void loadFeatures();
+});
+/* 运行期主题切换：配置变更 / system 模式下 OS 明暗切换 */
+ipcRenderer.on('app:theme',(_,t)=>{document.documentElement.classList.toggle('dark',t==='dark')});
+/* 首次创建即显示：featureHub:shown 可能早于本脚本就绪而丢失，此处兜底 */
+void loadFeatures();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "轻量中文",
+  "nameEn": "Chinese Lite",
+  "description": "CTC 单文件布局，体量最小长音频转写最快，不支持热词",
+  "descriptionEn": "Single-file CTC layout, smallest size and fastest for long audio, no hotwords",
+  "hotwords": false
+}

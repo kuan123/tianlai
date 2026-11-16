@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+/* 双主题变量：透明窗仅文本框需换色（浅色白卡 / 深色对齐主窗 claude 深色令牌） */
+:root{
+  --tb-bg:#fff;--tb-text:#1a1a2e;--tb-empty:#999;
+  --tb-shadow:0 4px 16px rgba(0,0,0,.15);
+}
+html.dark{
+  --tb-bg:#1A1D27;--tb-text:#E4E5E9;--tb-empty:#8B8FA3;
+  --tb-shadow:0 4px 20px rgba(0,0,0,.45);
+}
+.wrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 10px;min-height:100vh;justify-content:flex-end}
+.capsule{-webkit-app-region:drag}
+.text-box{-webkit-app-region:no-drag}
+.text-box{width:350px;max-height:100px;overflow-y:auto;background:var(--tb-bg);border-radius:12px;padding:10px 16px;box-shadow:var(--tb-shadow)}
+/* 关闭"显示说话文本"后隐藏文本框，仅保留胶囊 */
+body.hide-text .text-box{display:none}
+.text-box::-webkit-scrollbar{width:0}
+.text{font-size:14px;line-height:1.6;color:var(--tb-text);word-break:break-all}
+.text.empty{color:var(--tb-empty);font-style:italic}
+.capsule{min-width:110px;width:auto;height:40px;padding:0 4px;border-radius:9999px;background:rgba(42,171,71,.9);backdrop-filter:blur(8px);box-shadow:0 4px 20px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;gap:6px}
+.wave{display:flex;align-items:center;gap:2px;height:24px}
+.wave span{display:block;width:3px;height:4px;border-radius:2px;background:#fff;animation:wave-anim 1s ease-in-out infinite}
+.wave span:nth-child(1){animation-delay:0ms}
+.wave span:nth-child(2){animation-delay:150ms}
+.wave span:nth-child(3){animation-delay:300ms}
+.wave span:nth-child(4){animation-delay:150ms}
+.wave span:nth-child(5){animation-delay:0ms}
+@keyframes wave-anim{0%,100%{height:4px;opacity:.5}50%{height:18px;opacity:1}}
+/* 麦克风：大圆（classic/inline 用），中列内的小圆由 .mid .mic 覆盖。
+   四十三轮：麦克风圆圈即结束按钮——胶囊尾部独立红色停止按钮退役（显突兀），
+   悬停圆圈变红露出白色停止方块示意可点，点击与快捷键同语义 */
+.mic{position:relative;-webkit-app-region:no-drag;cursor:pointer;width:28px;height:28px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s,box-shadow .15s}
+.mic svg{width:16px;height:16px;fill:#2AAB47;transition:opacity .15s}
+.mic::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:10px;height:10px;border-radius:2px;background:#fff;opacity:0;transition:opacity .15s}
+.mic:hover{background:#D64541;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+.mic:hover svg{opacity:0}
+.mic:hover::after{opacity:1}
+/* 中列（stack 样式）：时间在上、小圆麦在下，两侧波纹对称 */
+.mid{display:none;flex-direction:column;align-items:center;gap:2px;flex-shrink:0}
+.st-stack .mid{display:flex}
+.mid .mic{width:20px;height:20px}
+.mid .mic svg{width:11px;height:11px}
+.mid .mic::after{width:8px;height:8px}
+.timer{font-size:11px;color:#fff;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:.5px}
+/* 三种样式：classic=波纹+麦克风+波纹（无时长）；stack=波纹+中列+波纹；inline=波纹+时长+麦克风 */
+.st-classic .timer{display:none}
+.st-stack .mic.big{display:none}
+.st-inline .mid{display:none}
+.st-inline .wave.r{display:none}
+.capsule.rewriting{width:auto;min-width:110px;padding:0 16px;background:rgba(59,130,246,.92)}
+/* 会议模式：红色胶囊示意录音中（麦克风+扬声器双通道） */
+.capsule.meeting{background:rgba(220,38,38,.92)}
+.capsule.rewriting .wave,.capsule.rewriting .mid,.capsule.rewriting .mic,.capsule.rewriting .timer{display:none}
+.rw{display:none;align-items:center;gap:8px}
+.capsule.rewriting .rw{display:flex}
+.spin{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin-anim .8s linear infinite}
+@keyframes spin-anim{to{transform:rotate(360deg)}}
+.rw-label{font-size:13px;color:#fff;white-space:nowrap}
+</style>
+<script>
+/* 主题随主窗：URL ?theme= 创建期同步应用（防闪白）；运行期切换由主进程 app:theme 广播 */
+if(new URLSearchParams(location.search).get('theme')==='dark')document.documentElement.classList.add('dark');
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="text-box"><div id="txt" class="text empty"></div></div>
+  <div class="capsule st-stack" id="capsule">
+    <div class="wave"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="timer" id="timer">0:00</div>
+    <div class="mid" id="mid"><div class="mic" title="结束"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 003-3V5a3 3 0 00-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11h-2z"/></svg></div></div>
+    <div class="mic big" id="micBig" title="结束"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 003-3V5a3 3 0 00-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11h-2z"/></svg></div>
+    <div class="wave r"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="rw"><div class="spin"></div><span class="rw-label">智能改写中</span></div>
+  </div>
+</div>
+
+<script>
+const {ipcRenderer}=require('electron');
+const t=document.getElementById('txt');
+const cap=document.getElementById('capsule');
+const tm=document.getElementById('timer');
+const mid=document.getElementById('mid');
+const micBig=document.getElementById('micBig');
+function setT(v){
+  if(!v){t.textContent='请说话...';t.classList.add('empty')}
+  else{t.textContent=v;t.classList.remove('empty');const box=document.querySelector('.text-box');if(box)box.scrollTop=box.scrollHeight}
+}
+function setPhase(p){
+  if(p==='rewriting')cap.classList.add('rewriting');
+  else cap.classList.remove('rewriting');
+}
+// 会议模式：'recording' 红色胶囊，null 恢复普通样式（结束按钮 kind 随此状态）
+let meetingActive=false;
+function setMeeting(v){meetingActive=(v==='recording');cap.classList.toggle('meeting',meetingActive)}
+// 麦克风圆圈点击=结束（四十三轮）：与快捷键同语义发主进程（voiceInputManager 状态机
+// 判定当前态，finalizing 态自动 no-op），不冒泡不拖拽；stack 小圆麦与 classic/inline
+// 大圆麦共用同一语义
+function stopSession(e){e.stopPropagation();ipcRenderer.send('voiceInput:overlayStop',{kind:meetingActive?'meeting':'voice'})}
+document.querySelectorAll('.mic').forEach(el=>el.addEventListener('click',stopSession));
+// 浮层样式（与设置界面对应）：
+// classic=波纹+麦克风+波纹（无时长） stack=波纹+[时长/小圆麦]+波纹 inline=波纹+时长+麦克风
+const STYLES=['classic','stack','inline'];
+function applyStyle(s){
+  if(STYLES.indexOf(s)<0)s='stack';
+  STYLES.forEach(x=>cap.classList.remove('st-'+x));
+  cap.classList.add('st-'+s);
+  if(s==='stack'){mid.insertBefore(tm,mid.firstChild)}      // 时长移入中列顶部
+  else{cap.insertBefore(tm,micBig)}                          // classic 隐藏它；inline 显示在麦克风前
+}
+// 是否显示说话文本（设置项，默认显示；false 时隐藏上方文本框）
+function applyShowText(v){document.body.classList.toggle('hide-text',v===false)}
+// 录音时长：主进程显示浮层时随 overlay:clear 启动，录音结束（停止键/兜底超时）时停止
+let timerInt=null,sec=0;
+function renderTimer(){const m=Math.floor(sec/60),s=sec%60;tm.textContent=m+':'+String(s).padStart(2,'0')}
+function startTimer(){stopTimer();sec=0;renderTimer();timerInt=setInterval(()=>{sec++;renderTimer()},1000)}
+function stopTimer(){if(timerInt){clearInterval(timerInt);timerInt=null}}
+setT('');
+applyStyle('stack');
+// 启动时从主进程拉取已保存的样式/文本框开关；设置界面变更时实时推送
+ipcRenderer.invoke('voiceInput:getConfig').then(cfg=>{applyStyle(cfg&&cfg.overlayStyle);applyShowText(cfg&&cfg.overlayShowText);if(cfg&&cfg.meetingState)setMeeting(cfg.meetingState)}).catch(()=>{});
+ipcRenderer.on('overlay:style',(_,s)=>applyStyle(s));
+ipcRenderer.on('overlay:showTextEnabled',(_,v)=>applyShowText(v));
+ipcRenderer.on('overlay:showText',(_,v)=>setT(v));
+ipcRenderer.on('overlay:meeting',(_,v)=>setMeeting(v));
+ipcRenderer.on('overlay:clear',()=>{setT('');setPhase('recording');setMeeting(null);startTimer()});
+ipcRenderer.on('overlay:status',(_,s)=>setPhase(s&&s.phase));
+ipcRenderer.on('overlay:timerStop',()=>stopTimer());
+// 运行期主题切换：配置变更 / system 模式下 OS 明暗切换
+ipcRenderer.on('app:theme',(_,t)=>{document.documentElement.classList.toggle('dark',t==='dark')});
+</script>
+</body>
+</html>

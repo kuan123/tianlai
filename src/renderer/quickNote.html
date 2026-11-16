@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+/* 双主题变量：浅色缺省，html.dark 覆盖为深色档（对齐主窗 claude 深色令牌） */
+:root{
+  --bg:#fff;--wrap-border:#CDD2D9;--head-bg:#F7F8FA;--head-border:#E8EAED;
+  --title:#5B6472;--accent:#2AAB47;
+  --icon:#8A919C;--icon-hover-bg:#E9EBEF;--icon-hover:#5B6472;
+  --text:#262B33;--muted:#A3AAB5;--placeholder:#B3B9C2;
+  --btn-bg:#fff;--btn-border:#DCDFE4;--btn-text:#4A5260;--btn-hover-border:#C3C8D0;--btn-hover-bg:#FAFBFC;
+}
+html.dark{
+  --bg:#1A1D27;--wrap-border:#2A2E38;--head-bg:#151820;--head-border:#2A2E38;
+  --title:#8B8FA3;--accent:#2AAB47;
+  --icon:#8B8FA3;--icon-hover-bg:#242830;--icon-hover:#E4E5E9;
+  --text:#E4E5E9;--muted:#8B8FA3;--placeholder:#5F6474;
+  --btn-bg:#1A1D27;--btn-border:#2A2E38;--btn-text:#C6C9D4;--btn-hover-border:#3A4050;--btn-hover-bg:#242830;
+}
+html,body{height:100%;background:var(--bg);overflow:hidden}
+/* 整窗描边：frameless 无系统边框，1px 灰边与底层软件区分边界 */
+.wrap{display:flex;flex-direction:column;height:100%;font-family:"Segoe UI","Microsoft YaHei",sans-serif;position:relative;border:1px solid var(--wrap-border);background:var(--bg)}
+/* 顶栏：浅灰底 + 底部分隔线，与书写区拉开层次；拖动区（按钮禁拖） */
+.head{display:flex;align-items:center;gap:6px;padding:8px 10px 8px 14px;-webkit-app-region:drag;background:var(--head-bg);border-bottom:1px solid var(--head-border)}
+.head .title{font-size:13px;font-weight:600;color:var(--title);letter-spacing:1px;flex:1}
+.head .title::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:1px}
+.head button{-webkit-app-region:no-drag}
+.icon-btn{width:28px;height:28px;border:none;border-radius:7px;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--icon);transition:background .15s,color .15s}
+.icon-btn:hover{background:var(--icon-hover-bg);color:var(--icon-hover)}
+.icon-btn svg{width:15px;height:15px;fill:currentColor}
+/* 语音按钮：待命浅绿底提示可说；录音中红色脉冲 */
+.mic-btn{color:#2AAB47;background:rgba(42,171,71,.08)}
+.mic-btn:hover{background:rgba(42,171,71,.18);color:#239A3E}
+.mic-btn.active{color:#fff;background:#DC2626;animation:mic-pulse 1.2s ease-in-out infinite}
+@keyframes mic-pulse{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.35)}50%{box-shadow:0 0 0 6px rgba(220,38,38,0)}}
+/* 图钉置顶：置顶中绿色高亮（失焦不自动收起，方便边看边抄） */
+.pin-btn.active{color:#2AAB47;background:rgba(42,171,71,.12)}
+/* 书写区：视觉主角 */
+textarea{flex:1;resize:none;border:none;outline:none;padding:12px 16px 8px;font-size:14px;line-height:1.8;color:var(--text);-webkit-app-region:no-drag;background:var(--bg)}
+textarea::placeholder{color:var(--placeholder)}
+/* 底部动作条：与顶栏同色系，顶部分隔线；按钮描边，主按钮品牌绿 */
+.foot{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--head-bg);border-top:1px solid var(--head-border);-webkit-app-region:no-drag}
+.count{font-size:11px;color:var(--muted);margin-right:auto;font-variant-numeric:tabular-nums}
+.btn{border:1px solid var(--btn-border);background:var(--btn-bg);border-radius:7px;padding:5px 11px;font-size:13px;cursor:pointer;color:var(--btn-text);transition:all .15s}
+.btn:hover{border-color:var(--btn-hover-border);background:var(--btn-hover-bg)}
+.btn.primary{background:#2AAB47;border-color:#2AAB47;color:#fff;font-weight:500}
+.btn.primary:hover{background:#239A3E;border-color:#239A3E}
+.btn.primary:disabled{background:#C8CED6;border-color:#C8CED6;color:#fff;cursor:not-allowed}
+/* 提示：深色胶囊浮在书写区上方（双主题通用） */
+.hint{position:absolute;left:50%;transform:translateX(-50%);bottom:58px;padding:4px 14px;border-radius:999px;background:rgba(38,43,51,.85);color:#fff;font-size:12px;pointer-events:none;opacity:0;transition:opacity .25s}
+.hint.show{opacity:1}
+</style>
+<script>
+/* 主题随主窗：URL ?theme= 创建期同步应用（防闪白）；运行期切换由主进程 app:theme 广播 */
+if(new URLSearchParams(location.search).get('theme')==='dark')document.documentElement.classList.add('dark');
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <span class="title">便签</span>
+    <button class="icon-btn pin-btn" id="pin" title="置顶便签（失焦不自动收起，方便边看边抄）"><svg viewBox="0 0 24 24"><path d="M16 9V4h1c.55 0 1-.45 1-1s-.45-1-1-1H7c-.55 0-1 .45-1 1s.45 1 1 1h1v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3z"/></svg></button>
+    <button class="icon-btn mic-btn" id="mic" title="语音输入（再按一次结束）"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 003-3V5a3 3 0 00-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11h-2z"/></svg></button>
+    <button class="icon-btn" id="closeBtn" title="收起 (Esc)"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+  </div>
+  <textarea id="ta" placeholder="随手记点什么…（Ctrl+Enter 保存，Esc 收起）" spellcheck="false"></textarea>
+  <div class="hint" id="hint"></div>
+  <div class="foot">
+    <span class="count" id="count">0</span>
+    <button class="btn" id="copy">复制</button>
+    <button class="btn" id="pinDesk" title="把内容转存为桌面置顶便签（常驻显示，支持 Markdown/导出）">钉到桌面</button>
+    <button class="btn" id="insert">插入到光标处</button>
+    <button class="btn primary" id="save">保存</button>
+  </div>
+</div>
+<script>
+const {ipcRenderer,clipboard}=require('electron');
+/* 右键非编辑区 → 原生功能菜单（featureHubManager 统一分发，同各小窗一致）；正文输入区保留原生编辑菜单 */
+document.addEventListener('contextmenu',(e)=>{
+  const t=e.target;
+  if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+  e.preventDefault();
+  ipcRenderer.send('featureHub:featureMenu');
+});
+const {randomUUID}=require('crypto');
+const ta=document.getElementById('ta'),mic=document.getElementById('mic'),countEl=document.getElementById('count'),
+      hint=document.getElementById('hint'),saveBtn=document.getElementById('save');
+const MAX_LEN=5000;
+/** 本次撰写会话起始时刻（保存后重置，落库时作 startedAt） */
+let composeStartedAt=0;
+/** 语音段起始偏移：partial 只替换 [voiceBaseLen, 末尾) 一段，final 定稿后推进 */
+let voiceBaseLen=0,voiceActive=false;
+let draftTimer=null,hintTimer=null;
+
+const render=()=>{countEl.textContent=String(ta.value.length);saveBtn.disabled=!ta.value.trim()};
+const showHint=(t)=>{hint.textContent=t;hint.classList.add('show');if(hintTimer)clearTimeout(hintTimer);hintTimer=setTimeout(()=>hint.classList.remove('show'),1600)};
+/** 草稿防抖写回主进程（Esc/失焦/崩溃不丢内容） */
+const scheduleDraft=()=>{if(draftTimer)clearTimeout(draftTimer);draftTimer=setTimeout(()=>{draftTimer=null;ipcRenderer.invoke('quickNote:saveDraft',ta.value).catch(()=>{})},500)};
+const setVoiceUI=(on)=>{voiceActive=on;mic.classList.toggle('active',on);mic.title=on?'结束语音输入':'语音输入'};
+
+ta.addEventListener('input',()=>{
+  if(ta.value.length>MAX_LEN){ta.value=ta.value.slice(0,MAX_LEN);showHint('已达到最长 '+MAX_LEN+' 字')}
+  render();scheduleDraft();
+});
+ta.addEventListener('keydown',(e)=>{
+  if(e.key==='Escape'){e.preventDefault();hideWindow()}
+  else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();void saveNote()}
+});
+document.getElementById('closeBtn').addEventListener('click',hideWindow);
+
+// 图钉置顶：置顶中失焦不自动收起（主进程持状态，Esc/快捷键仍可显式收起）
+const pinBtn=document.getElementById('pin');
+let pinned=false;
+const setPinnedUI=(v)=>{pinned=!!v;pinBtn.classList.toggle('active',pinned);pinBtn.title=pinned?'取消置顶（失焦自动收起）':'置顶便签（失焦不自动收起，方便边看边抄）'};
+pinBtn.addEventListener('click',()=>{setPinnedUI(!pinned);ipcRenderer.send('quickNote:setPinned',pinned)});
+ipcRenderer.invoke('quickNote:getState').then((s)=>{if(s)setPinnedUI(!!s.pinned)}).catch(()=>{});
+
+function hideWindow(){
+  if(voiceActive)ipcRenderer.send('quickNote:voiceStop');
+  ipcRenderer.send('quickNote:hide');
+}
+
+/** 语音填充：partial 实时替换末尾语音段；final 定稿追加；error 复位按钮 */
+ipcRenderer.on('note:voice',(_,p)=>{
+  if(!p)return;
+  if(p.kind==='partial'){
+    ta.value=ta.value.slice(0,voiceBaseLen)+(p.text||'');
+    ta.scrollTop=ta.scrollHeight;render();scheduleDraft();
+  }else if(p.kind==='final'){
+    const t=(p.text||'').trim();
+    ta.value=ta.value.slice(0,voiceBaseLen)+t;
+    voiceBaseLen=ta.value.length;
+    setVoiceUI(false);render();scheduleDraft();
+  }else if(p.kind==='error'){
+    setVoiceUI(false);showHint(p.text||'语音输入失败');
+  }
+});
+mic.addEventListener('click',()=>{
+  if(voiceActive){ipcRenderer.send('quickNote:voiceStop');return}
+  voiceBaseLen=ta.value.length;
+  ipcRenderer.send('quickNote:voiceStart');
+  setVoiceUI(true);
+});
+
+/** 保存便签：落一条 text-note 记录（复用 voice_history 表）→ 通知归类 → 清草稿。返回记录 id */
+async function saveNote(){
+  const text=ta.value.trim();
+  if(!text)return null;
+  const id=randomUUID();
+  try{
+    const r=await ipcRenderer.invoke('history:addRecord',{
+      id,
+      startedAt:composeStartedAt||Date.now(),
+      endedAt:Date.now(),
+      rawText:text,
+      text:text,
+      asrModel:'text-note',
+      sampleRate:0,
+      durationMs:0,
+    });
+    if(!r||!r.success)throw new Error(r&&r.error);
+  }catch(err){
+    console.error('[QuickNote] save failed:',err);
+    showHint('保存失败，草稿已保留');
+    return null;
+  }
+  ipcRenderer.send('quickNote:saved',id); // 主进程转发主窗口触发事项归类
+  composeStartedAt=0;ta.value='';render();
+  ipcRenderer.invoke('quickNote:saveDraft','').catch(()=>{});
+  return id;
+}
+
+saveBtn.addEventListener('click',()=>{void saveNote().then((id)=>{if(id)ipcRenderer.send('quickNote:hide')})});
+document.getElementById('insert').addEventListener('click',()=>{
+  const text=ta.value.trim();if(!text)return;
+  void saveNote().then((id)=>{
+    if(!id)return;
+    ipcRenderer.send('quickNote:hide');
+    // 等焦点回到之前的应用后再模拟粘贴（复用语音输入插入链路）
+    setTimeout(()=>{ipcRenderer.invoke('voiceInput:insertText',text).catch(()=>{})},180);
+  });
+});
+document.getElementById('copy').addEventListener('click',()=>{
+  if(!ta.value.trim())return;
+  clipboard.writeText(ta.value);showHint('已复制');
+});
+/* 钉到桌面：内容转存为常驻置顶便签（sticky_notes 表），清空草稿并收起小窗；空内容=新建空便签 */
+document.getElementById('pinDesk').addEventListener('click',()=>{
+  const text=ta.value;
+  ipcRenderer.invoke('stickyNote:create',text).then((r)=>{
+    if(!r||!r.id){showHint('钉到桌面失败');return}
+    composeStartedAt=0;ta.value='';render();
+    ipcRenderer.invoke('quickNote:saveDraft','').catch(()=>{});
+    ipcRenderer.send('quickNote:hide');
+  }).catch(()=>showHint('钉到桌面失败'));
+});
+
+// 启动恢复草稿；唤起时记录撰写起点并聚焦
+ipcRenderer.invoke('quickNote:getDraft').then((d)=>{if(typeof d==='string'&&d){ta.value=d;render()}}).catch(()=>{});
+ipcRenderer.on('note:shown',()=>{
+  if(!composeStartedAt)composeStartedAt=Date.now();
+  ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);
+});
+// 运行期主题切换：配置变更 / system 模式下 OS 明暗切换
+ipcRenderer.on('app:theme',(_,t)=>{document.documentElement.classList.toggle('dark',t==='dark')});
+// 首次创建即显示：note:shown 可能早于本脚本就绪而丢失，此处兜底聚焦
+composeStartedAt=Date.now();ta.focus();
+render();
+</script>
+</body>
+</html>

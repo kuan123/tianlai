@@ -1,0 +1,8 @@
+{
+  "voiceId": "piper_xiaoya",
+  "name": "小雅（离线）",
+  "nameEn": "Xiaoya (Offline)",
+  "description": "本地离线合成 · 女声，自然亲和",
+  "descriptionEn": "Local offline synthesis · female, natural and friendly",
+  "gender": "female"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "全中文",
+  "nameEn": "Chinese Full",
+  "description": "全字词表，生僻字覆盖最好，支持热词",
+  "descriptionEn": "Full char vocab, best rare-char coverage, hotwords supported",
+  "hotwords": true
+}
