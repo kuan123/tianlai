@@ -4,8 +4,10 @@ const CODE_BLOCK_RE = /```[\s\S]*?```/g;
 const SMALL_TALK_RE = /^(ok|okay|thanks|thank\s+you|好的|收到|明白|行|嗯|谢谢)[.!? ]*$/i;
 const SHORT_FACT_SIGNAL_RE = /(我叫|我是|我的名字是|我名字是|名字叫|我有(?!\s*(?:一个|个)?问题)|我养了|我家有|\bmy\s+name\s+is\b|\bi\s+am\b|\bi['’]?m\b|\bi\s+have\b|\bi\s+own\b)/i;
 const NON_DURABLE_TOPIC_RE = /(我有\s*(?:一个|个)?问题|有个问题|报错|出现异常|exception|stack\s*trace)/i;
+// Do not silently persist facts about a child; explicit remember commands still work.
+const CHILD_CONTEXT_RE = /(孩子|儿童|女儿|儿子|小学生|中学生|未成年|\b(?:my\s+)?(?:child|kid|daughter|son|minor)\b)/i;
 const PERSONAL_PROFILE_SIGNAL_RE = /(我叫|我是|我的名字是|我名字是|名字叫|我住在|我来自|我是做|我的职业|\bmy\s+name\s+is\b|\bi\s+am\b|\bi['’]?m\b|\bi\s+live\s+in\b|\bi['’]?m\s+from\b|\bi\s+work\s+as\b)/i;
-const PERSONAL_OWNERSHIP_SIGNAL_RE = /(我有(?!\s*(?:一个|个)?问题)|我养了|我家有|我女儿|我儿子|我的孩子|我的小狗|我的小猫|\bi\s+have\b|\bi\s+own\b|\bmy\s+(?:daughter|son|child|dog|cat)\b)/i;
+const PERSONAL_OWNERSHIP_SIGNAL_RE = /(我有(?!\s*(?:一个|个)?问题)|我养了|我家有|我的小狗|我的小猫|\bi\s+have\b|\bi\s+own\b|\bmy\s+(?:dog|cat)\b)/i;
 const PERSONAL_PREFERENCE_SIGNAL_RE = /(我喜欢|我偏好|我习惯|我常用|我不喜欢|我讨厌|我更喜欢|\bi\s+prefer\b|\bi\s+like\b|\bi\s+usually\b|\bi\s+often\b|\bi\s+don['’]?\s*t\s+like\b|\bi\s+hate\b)/i;
 const ASSISTANT_PREFERENCE_SIGNAL_RE = /((请|以后|后续|默认|请始终|不要再|请不要|优先|务必).*(回复|回答|语言|中文|英文|格式|风格|语气|简洁|详细|代码|命名|markdown|respond|reply|language|format|style|tone))/i;
 const SOURCE_STYLE_LINE_RE = /^(?:来源|source)\s*[:：]/i;
@@ -127,6 +129,7 @@ function extractImplicit(options: ExtractTurnMemoryOptions): ExtractedMemoryChan
   for (const rawCandidate of candidates) {
     const candidate = sanitizeImplicitCandidate(rawCandidate);
     if (!shouldKeepCandidate(candidate)) continue;
+    if (CHILD_CONTEXT_RE.test(candidate)) continue;
 
     const key = candidate.toLowerCase();
     if (seen.has(key)) continue;

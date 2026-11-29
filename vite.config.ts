@@ -85,7 +85,7 @@ export default defineConfig({
   server: {
     port: devPort,
     strictPort: true,
-    host: true,
+    host: 'localhost',
     hmr: {
       port: devPort,
     },

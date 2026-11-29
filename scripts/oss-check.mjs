@@ -5,6 +5,7 @@
 // 用法：node scripts/oss-check.mjs   （或 npm run check:oss）
 // 退出码：0 通过 / 1 有违规
 import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -26,6 +27,8 @@ const FORBIDDEN = [
   { re: /\bshuru\b/i, why: '行内前身项目名' },
   { re: /TTS_WS_AUTH/, why: '硬编码凭据' },
   { re: /xiaozhi\.test/i, why: '内部测试端点' },
+  { re: /-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----/, why: '私钥内容' },
+  { re: /EXPORT_PASSWORD\s*=\s*['"]/, why: '固定导出口令' },
 ];
 
 // 允许清单：命中行含以下标记时放行（正当引用，非内部依赖）
@@ -58,6 +61,16 @@ function* walk(dir) {
 }
 
 let violations = 0;
+// Only tracked files can leak through a repository publication. Local .env files are ignored.
+const trackedFiles = execFileSync('git', ['ls-files', '-z'], { cwd: ROOT })
+  .toString('utf8').split('\0').filter(Boolean);
+for (const file of trackedFiles) {
+  if (/(^|\/)(?:\.env(?:\..+)?|[^/]+\.(?:pem|p12|pfx|key|sqlite3?|db))$/i.test(file)
+    && !file.endsWith('/.env.example') && file !== '.env.example') {
+    violations++;
+    console.error(`[oss-check] 仓库跟踪敏感文件: ${file}`);
+  }
+}
 for (const [rel, p] of walk(ROOT)) {
   let content;
   try {
@@ -74,7 +87,7 @@ for (const [rel, p] of walk(ROOT)) {
       if (ALLOW_LINE.test(line)) continue;
       violations++;
       console.error(`[oss-check] ${why}  ${rel}:${idx + 1}`);
-      console.error(`  ${line.trim().slice(0, 160)}`);
+      // Do not echo the matching line: it may contain the credential being reported.
     }
   });
 }

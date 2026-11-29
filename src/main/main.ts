@@ -74,6 +74,7 @@ import { registerIdentityIpc } from './ipc/identityIpc';
 import { initAvatarWindow } from './avatarService';
 import { ensureSeedPersonas, getActivePersona, applyPersonaSideEffects } from './personaService';
 import { resolveThemeFromConfig } from './appConfig';
+import { isAllowedExternalUrl } from './libs/externalUrl';
 
 // 设置应用程序名称
 app.name = APP_NAME;
@@ -148,6 +149,13 @@ const configureUserDataPath = (): void => {
 
 configureUserDataPath();
 initLogger();
+
+// Windows in this app load local UI only. Block page-initiated top-level navigation
+// and deny popups unless a window explicitly handles safe external links below.
+app.on('web-contents-created', (_event, contents) => {
+  contents.on('will-navigate', (event) => event.preventDefault());
+  contents.setWindowOpenHandler(() => ({ action: 'deny' }));
+});
 
 const isDev = process.env.NODE_ENV === 'development';
 const isLinux = process.platform === 'linux';
@@ -478,7 +486,8 @@ if (!gotTheLock) {
       // 'unsafe-inline' 不复现）。按文件名豁免，主应用页面 CSP 收紧不受影响。
       // loadFile 带 search（拉手页 ?lang=&theme=&label=）时 URL 挂 query，先剥再比对
       const urlNoQuery = details.url.split('?')[0];
-      const exemptPage = INLINE_SCRIPT_PAGES.some((page) => urlNoQuery.endsWith('/' + page));
+      const exemptPage = urlNoQuery.startsWith('file:')
+        && INLINE_SCRIPT_PAGES.some((page) => urlNoQuery.endsWith('/' + page));
       if (exemptPage) {
         callback({ responseHeaders: details.responseHeaders });
         return;
@@ -580,7 +589,7 @@ if (!gotTheLock) {
     // target=_blank 统一兜底（markdown 兜底链接/未来漏拦处）：不开新 Electron 窗口
     // ——默认行为是另开无 preload 的应用副本窗口（白屏）；http(s)/mailto 转系统默认程序
     mainWindow.webContents.setWindowOpenHandler(({ url }) => {
-      if (/^(https?|mailto):/i.test(url)) {
+      if (isAllowedExternalUrl(url)) {
         void shell.openExternal(url);
       }
       return { action: 'deny' };

@@ -8,6 +8,15 @@ dist
 dist-electron
 .DS_Store
 .env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.key
+*.sqlite
+*.sqlite3
+*.db
 .claude/
 __pycache__/
 .codebuddy/
@@ -37,8 +46,6 @@ SKILLs/**/.server.pid
 SKILLs/**/.venv/
 SKILLs/*/node_modules/
 SKILLs/*/package-lock.json
-
-package-lock.json
 
 nul
 .work.env

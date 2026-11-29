@@ -3,6 +3,7 @@
 import { ipcMain, dialog, shell, BrowserWindow, app } from 'electron';
 import path from 'path';
 import fs from 'fs';
+import { isAllowedExternalUrl } from '../libs/externalUrl';
 
 const isWindows = process.platform === 'win32';
 
@@ -256,6 +257,9 @@ export const registerDialogIpc = (): void => {
 
   ipcMain.handle('shell:openExternal', async (_event, url: string) => {
     try {
+      if (!isAllowedExternalUrl(url)) {
+        return { success: false, error: 'Unsupported external URL' };
+      }
       await shell.openExternal(url);
       return { success: true };
     } catch (error) {

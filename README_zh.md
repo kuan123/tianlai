@@ -23,7 +23,7 @@
 
 ---
 
-**Tianlai** 是基于网易有道开源项目 LobsterAI 二次开发、由天籁社区维护的全场景个人助理 Agent。它 7×24 小时待命，能够帮你完成日常办公中的各类事务 —— 数据分析、制作 PPT、生成视频、撰写文档、搜索信息、收发邮件、定时任务，以及更多。
+**Tianlai** 是基于网易有道开源项目 [LobsterAI](https://github.com/netease-youdao/LobsterAI) 二次开发、由天籁社区维护的全场景个人助理 Agent。它 7×24 小时待命，能够帮你完成日常办公中的各类事务 —— 数据分析、制作 PPT、生成视频、撰写文档、搜索信息、收发邮件、定时任务，以及更多。
 
 Tianlai 的核心是 **Cowork 模式**，它能在本地或沙箱环境中执行工具、操作文件、运行命令，一切都在你的监督下自主完成。此外，Tianlai 支持通过钉钉、飞书、Telegram、Discord 等 IM 平台远程触发，让你在手机上也能随时指挥 Agent 工作。
 
@@ -68,6 +68,8 @@ npm run electron:dev
 ```
 
 开发服务器默认运行在 `http://localhost:5175`。
+
+提交锁文件后可使用 `npm ci` 进行可复现安装。模型 API Key 在设置中填写；请勿提交服务商配置导出文件，其中仍包含加密的 API Key。导出时设置独立口令，导入时输入同一口令。旧版本使用内置固定口令的导出文件应视为密钥已暴露，并轮换其中的 API Key。
 
 ### 生产构建
 
@@ -115,7 +117,7 @@ Windows 打包会内置便携 Python 运行时到 `resources/python-win`（安�
 
 ## 架构概览
 
-Tianlai 采用 Electron 严格进程隔离架构，所有跨进程通信通过 IPC 完成。
+Tianlai 的主进程与渲染进程通过 IPC 通信。主窗口启用了 context isolation 和 sandbox；部分旧版工具小窗仍使用 Node integration，迁移事项见[开源发布检查清单](OPEN_SOURCE_CHECKLIST.md)。
 
 ### 进程模型
 
@@ -125,7 +127,7 @@ Tianlai 采用 Electron 严格进程隔离架构，所有跨进程通信通过 I
 - CoworkRunner — Claude Agent SDK 执行引擎
 - IM 网关 — 钉钉、飞书、Telegram、Discord 远程接入
 - 40+ IPC 通道处理
-- 安全：context isolation 启用，node integration 禁用，sandbox 启用
+- 主窗口安全配置：context isolation 启用，node integration 禁用，sandbox 启用
 
 **Preload Script**（`src/main/preload.ts`）：
 - 通过 `contextBridge` 暴露 `window.electron` API
@@ -385,10 +387,12 @@ MIT 许可证仅覆盖本仓库源代码。`public/models/` 下随包分发的�
 | 资产 | 位置 | 条款 |
 |------|------|------|
 | Piper `zh_CN-xiao_ya-medium` 离线音色 | `public/models/tts/vits-piper-zh_CN-xiao_ya-medium/` | 基于 DataBaker BZNSYP 数据集训练，**仅限非商业使用**（见目录内 `MODEL_CARD`） |
-| sherpa-onnx ASR 模型（`zipformer-wenetspeech`、`zipformer-small-ctc-zh`） | `public/models/asr/` | 基于 [WenetSpeech](https://github.com/wenet-e2e/WenetSpeech) 语料训练，CC BY 4.0 **非商业目的**使用 |
+| sherpa-onnx ASR 模型（`zipformer-wenetspeech`、`zipformer-small-ctc-zh`） | `public/models/asr/` | [WenetSpeech 项目](https://github.com/wenet-e2e/WenetSpeech)要求另行查看数据集条款；这些权重文件的确切来源及再分发权限仍需核实。 |
 | GE2E 声纹编码器 | `public/models/voiceprint/ge2e.onnx` | 由 [CorentinJ/Real-Time-Voice-Cloning](https://github.com/CorentinJ/Real-Time-Voice-Cloning)（MIT 项目）预训练权重导出，导出工具见 `docs/ge2e-onnx/` |
 
 如需再分发上述资产或用于商业用途，请先核对所链接的数据集条款并获得相应授权。
+
+发布 fork 或安装包前，请运行 `npm run check:oss`，并查看[开源发布检查清单](OPEN_SOURCE_CHECKLIST.md)。自检脚本无法证明内置模型、角色素材、字体和历史 Git 提交的授权状态。
 
 ## 许可证
 

@@ -6,6 +6,7 @@
 // - 页面 stickyNote.html 经 URL search 携带 id（nodeIntegration 直连 IPC）
 // - 不落 voice_history、不进事项归类、无语音填充（桌面备忘而非碎片捕获）
 import { BrowserWindow, ipcMain, screen, dialog, shell } from 'electron';
+import { isAllowedExternalUrl } from './libs/externalUrl';
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
@@ -152,7 +153,7 @@ export class StickyNoteManager {
     // 便签内 markdown 链接（stickyNote.html 转 <a target="_blank"> 无拦截）：转系统
     // 浏览器打开，不开新 Electron 窗口（默认行为是无 preload 的应用副本/空白窗口）
     w.webContents.setWindowOpenHandler(({ url }) => {
-      if (/^(https?|mailto):/i.test(url)) {
+      if (isAllowedExternalUrl(url)) {
         void shell.openExternal(url);
       }
       return { action: 'deny' };

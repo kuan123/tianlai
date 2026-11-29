@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { i18nService, LanguageType } from '../../services/i18n';
 import { encryptWithPassword, decryptWithPassword, PasswordEncryptedPayload } from '../../services/encryption';
-import { APP_ID, EXPORT_FORMAT_TYPE, EXPORT_PASSWORD } from '../../constants/app';
+import { APP_ID, EXPORT_FORMAT_TYPE } from '../../constants/app';
 import { SignalIcon, CheckCircleIcon, XCircleIcon, XMarkIcon, ChevronDownIcon } from '@heroicons/react/24/outline';
 import { EyeIcon, EyeSlashIcon, XCircleIcon as XCircleIconSolid } from '@heroicons/react/20/solid';
 import { PencilIcon, PlusCircleIcon, TrashIcon } from '@heroicons/react/24/outline';
@@ -87,6 +87,9 @@ const ModelTab: React.FC<ModelTabProps> = ({
   const [isTesting, setIsTesting] = useState(false);
   const [isImportingProviders, setIsImportingProviders] = useState(false);
   const [isExportingProviders, setIsExportingProviders] = useState(false);
+  const [passwordDialog, setPasswordDialog] = useState<{ mode: 'export' | 'import'; payload?: ProvidersImportPayload } | null>(null);
+  const [transferPassword, setTransferPassword] = useState('');
+  const [transferPasswordError, setTransferPasswordError] = useState(false);
   const importInputRef = useRef<HTMLInputElement>(null);
 
   // State for model editing
@@ -557,14 +560,12 @@ const ModelTab: React.FC<ModelTabProps> = ({
       supportsImage: model.supportsImage ?? false,
     }));
 
-  const DEFAULT_EXPORT_PASSWORD = EXPORT_PASSWORD;
-
-  const handleExportProviders = async () => {
+  const handleExportProviders = async (password: string) => {
     setError(null);
     setIsExportingProviders(true);
 
     try {
-      const payload = await buildProvidersExport(DEFAULT_EXPORT_PASSWORD);
+      const payload = await buildProvidersExport(password);
       const json = JSON.stringify(payload, null, 2);
       const blob = new Blob([json], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -614,7 +615,9 @@ const ModelTab: React.FC<ModelTabProps> = ({
 
       // Check if it's version 2 (password-based encryption)
       if (payload.version === 2 && payload.encryption?.keySource === 'password') {
-        await processImportPayloadWithPassword(payload);
+        setTransferPassword('');
+        setTransferPasswordError(false);
+        setPasswordDialog({ mode: 'import', payload });
         return;
       }
 
@@ -627,7 +630,7 @@ const ModelTab: React.FC<ModelTabProps> = ({
   };
 
 
-  const processImportPayloadWithPassword = async (payload: ProvidersImportPayload) => {
+  const processImportPayloadWithPassword = async (payload: ProvidersImportPayload, password: string) => {
     if (!payload.providers) {
       return;
     }
@@ -652,7 +655,7 @@ const ModelTab: React.FC<ModelTabProps> = ({
           if (apiKeyObj.salt) {
             // Version 2 password-based encryption
             try {
-              apiKey = await decryptWithPassword(apiKeyObj, DEFAULT_EXPORT_PASSWORD);
+              apiKey = await decryptWithPassword(apiKeyObj, password);
             } catch (error) {
               hadDecryptFailure = true;
               console.warn(`Failed to decrypt provider key for ${providerKey}`, error);
@@ -716,6 +719,23 @@ const ModelTab: React.FC<ModelTabProps> = ({
     }
   };
 
+  const submitPasswordDialog = () => {
+    if (!passwordDialog) return;
+    if (!transferPassword.trim()) {
+      setTransferPasswordError(true);
+      return;
+    }
+    const { mode, payload } = passwordDialog;
+    const password = transferPassword;
+    setPasswordDialog(null);
+    setTransferPassword('');
+    if (mode === 'export') {
+      void handleExportProviders(password);
+    } else if (payload) {
+      void processImportPayloadWithPassword(payload, password);
+    }
+  };
+
   return (
     <>
       <div className="flex h-full flex-col">
@@ -762,7 +782,7 @@ const ModelTab: React.FC<ModelTabProps> = ({
               </button>
               <button
                 type="button"
-                onClick={handleExportProviders}
+                onClick={() => { setError(null); setTransferPassword(''); setTransferPasswordError(false); setPasswordDialog({ mode: 'export' }); }}
                 disabled={isImportingProviders || isExportingProviders}
                 className="inline-flex items-center px-2 py-1 text-xs font-medium rounded-lg border dark:border-claude-darkBorder border-claude-border dark:text-claude-darkText text-claude-text dark:hover:bg-claude-darkSurfaceHover hover:bg-claude-surfaceHover disabled:opacity-50 disabled:cursor-not-allowed transition-colors active:scale-[0.98]"
               >
@@ -1402,6 +1422,32 @@ const ModelTab: React.FC<ModelTabProps> = ({
               </button>
             </div>
           </div>
+        </div>
+      )}
+      {passwordDialog && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50" role="dialog" aria-modal="true" aria-label={i18nService.t(passwordDialog.mode === 'export' ? 'export' : 'import')}>
+          <form
+            className="w-full max-w-sm rounded-xl bg-white p-5 shadow-xl dark:bg-claude-darkSurface"
+            onSubmit={(event) => { event.preventDefault(); submitPasswordDialog(); }}
+          >
+            <label htmlFor="providers-transfer-password" className="block text-sm text-claude-text dark:text-claude-darkText">
+              {i18nService.t(passwordDialog.mode === 'export' ? 'providersExportPasswordPrompt' : 'providersImportPasswordPrompt')}
+            </label>
+            <input
+              id="providers-transfer-password"
+              type="password"
+              autoFocus
+              autoComplete="off"
+              value={transferPassword}
+              onChange={(event) => { setTransferPassword(event.target.value); setTransferPasswordError(false); }}
+              className="mt-3 w-full rounded-lg border border-claude-border p-2 text-claude-text dark:border-claude-darkBorder dark:bg-claude-darkSurfaceMuted dark:text-claude-darkText"
+            />
+            {transferPasswordError && <p className="mt-2 text-sm text-red-600" role="alert">{i18nService.t('providersPasswordRequired')}</p>}
+            <div className="mt-4 flex justify-end gap-2">
+              <button type="button" onClick={() => { setPasswordDialog(null); setTransferPassword(''); }} className="rounded-lg px-3 py-1.5 text-sm text-claude-text dark:text-claude-darkText">{i18nService.t('cancel')}</button>
+              <button type="submit" className="rounded-lg bg-claude-accent px-3 py-1.5 text-sm text-white">{i18nService.t(passwordDialog.mode === 'export' ? 'export' : 'import')}</button>
+            </div>
+          </form>
         </div>
       )}
     </>

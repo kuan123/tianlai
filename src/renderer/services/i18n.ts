@@ -140,8 +140,11 @@ const translations: Record<LanguageType, Record<string, string>> = {
     export: '导出',
     importProvidersFailed: '导入失败',
     exportProvidersFailed: '导出失败',
+    providersExportPasswordPrompt: '请设置导出文件的加密口令。导入时需要再次输入。',
+    providersImportPasswordPrompt: '请输入此导出文件的加密口令。',
+    providersPasswordRequired: '加密口令不能为空',
     invalidProvidersFile: '导入文件格式不正确',
-    decryptProvidersFailed: '密钥解密失败，请确认文件由当前设备导出',
+    decryptProvidersFailed: '密钥解密失败，请检查加密口令',
     decryptProvidersPartial: '部分密钥无法解密，已保留本地密钥或留空，请手动检查',
 
     // 密码相关
@@ -1250,8 +1253,11 @@ const translations: Record<LanguageType, Record<string, string>> = {
     export: 'Export',
     importProvidersFailed: 'Failed to import providers',
     exportProvidersFailed: 'Failed to export providers',
+    providersExportPasswordPrompt: 'Set a password for this export file. You will need it when importing.',
+    providersImportPasswordPrompt: 'Enter the password for this export file.',
+    providersPasswordRequired: 'A password is required',
     invalidProvidersFile: 'Invalid providers file',
-    decryptProvidersFailed: 'Failed to decrypt API key. Make sure the file was exported on this device.',
+    decryptProvidersFailed: 'Failed to decrypt API key. Check the export password.',
     decryptProvidersPartial: 'Some keys could not be decrypted. Existing keys were kept or left blank.',
 
     // Password related

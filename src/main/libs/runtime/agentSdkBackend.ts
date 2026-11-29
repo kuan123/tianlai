@@ -193,9 +193,7 @@ export class AgentSdkBackend implements RuntimeBackend {
     });
 
     // When packaged, process.execPath is the Electron binary.
-    // child_process.fork() uses process.execPath by default, so without
-    // ELECTRON_RUN_AS_NODE the SDK would launch another Electron app instance
-    // instead of running cli.js as a Node script, causing exit code 1.
+    // The packaged app uses Electron as a Node runtime for SDK subprocesses.
     if (app.isPackaged) {
       envVars.ELECTRON_RUN_AS_NODE = '1';
     }
@@ -270,9 +268,7 @@ export class AgentSdkBackend implements RuntimeBackend {
     };
 
     if (app.isPackaged) {
-      // The SDK's default ProcessTransport uses child_process.fork() and may
-      // relaunch the Electron app binary on some macOS installs. Override the
-      // process spawner to force Node-mode execution via Electron directly.
+      // Override the SDK process spawner to force Node-mode execution via Electron.
       options.spawnClaudeCodeProcess = (spawnOptions: {
         command: string;
         args: string[];

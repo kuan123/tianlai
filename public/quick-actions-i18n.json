@@ -13,11 +13,6 @@
           "description": "行业趋势与竞品分析调研报告",
           "prompt": "制作一份行业调研分析报告 PPT,涵盖以下板块:\n\n1. 调研背景与目的说明\n2. 行业整体发展现状与市场规模\n3. 主要竞品对比分析(功能、定价、用户口碑)\n4. 目标用户画像与核心需求洞察\n5. 行业趋势与机会点总结\n6. 可落地的策略建议\n\n风格要求:数据驱动,图表丰富,观点有理有据,适合团队内部分享讨论。"
         },
-        "pptx-education": {
-          "label": "教育教学",
-          "description": "课堂教学课件与知识讲解",
-          "prompt": "制作一套关于「太阳系与行星探索」的科普教学课件,适合中学生课堂使用,包含:\n\n1. 太阳系全景概览\n2. 八大行星的基本特征对比(大小、距离、温度等)\n3. 地球的特殊性——为什么适合生命存在\n4. 人类探索太空的重要里程碑\n5. 课堂互动问答环节(设计 3-4 道思考题)\n6. 拓展阅读推荐\n\n风格要求:生动活泼,配色明快,内容由浅入深,激发学生好奇心与探索欲。"
-        },
         "pptx-ai-intro": {
           "label": "人工智能入门",
           "description": "零基础了解 AI 的科普演示",
@@ -47,31 +42,6 @@
           "label": "多表合并整理",
           "description": "合并多个 Excel 文件并统一格式",
           "prompt": "我有多个 Excel 文件需要合并整理,请帮我:\n\n1. 将多个文件的数据合并到一张表中\n2. 统一列名和数据格式\n3. 去除重复数据\n4. 生成一份合并后的 Excel 文件,并添加数据来源标记"
-        }
-      }
-    },
-    "education": {
-      "label": "教育学习",
-      "prompts": {
-        "edu-english-words": {
-          "label": "英语单词学习",
-          "description": "高效记忆英语单词",
-          "prompt": "我正在准备英语四级考试,请帮我整理一份高频核心词汇学习清单,要求:\n\n1. 挑选 20 个高频必考单词\n2. 每个单词给出音标、中文释义和一个简短例句\n3. 按主题分组(如校园生活、工作职场、科技等)\n4. 在最后给出一组小测验题,帮助我自测记忆效果"
-        },
-        "edu-math-explain": {
-          "label": "数学题讲解",
-          "description": "数学难题的详细解题过程",
-          "prompt": "请用简单易懂的方式讲解以下数学知识:\n\n题目:一元二次方程 2x² + 3x - 5 = 0 的求解\n\n要求:\n1. 先回顾一元二次方程的一般形式和求根公式\n2. 一步步展示完整的代入和计算过程\n3. 用判别式分析根的情况\n4. 最后验算答案是否正确\n5. 再出一道类似的练习题让我巩固"
-        },
-        "edu-essay-writing": {
-          "label": "作文写作辅导",
-          "description": "提升写作能力与技巧",
-          "prompt": "请以「我最难忘的一次旅行」为题,帮我进行作文写作辅导:\n\n1. 先给出一个清晰的写作提纲(开头、正文、结尾的结构建议)\n2. 分享 3 个让文章更生动的写作技巧(如细节描写、感官描写、借景抒情)\n3. 写一段示范开头,展示如何吸引读者\n4. 列出 5 个可以用在这篇作文中的好词好句\n5. 提醒常见的写作问题和避坑要点"
-        },
-        "edu-knowledge-explain": {
-          "label": "知识点科普",
-          "description": "用通俗语言解释复杂知识",
-          "prompt": "请用通俗易懂的语言给我科普「光合作用」这个知识点:\n\n1. 用一句话概括光合作用是什么\n2. 用生活中的类比来解释它的原理\n3. 画出光合作用的简要过程(文字版流程图)\n4. 说明光合作用对地球和人类的重要意义\n5. 提出 3 个思考题,帮助我加深理解"
         }
       }
     },
@@ -115,11 +85,6 @@
           "description": "Industry trends and competitor analysis report",
           "prompt": "Create an industry research and analysis report PPT covering the following sections:\n\n1. Research background and objectives\n2. Overall industry development status and market size\n3. Main competitor comparison (features, pricing, user reputation)\n4. Target user persona and core needs insights\n5. Industry trends and opportunities summary\n6. Actionable strategy recommendations\n\nStyle requirements: Data-driven, rich in charts, well-reasoned viewpoints, suitable for internal team sharing and discussion."
         },
-        "pptx-education": {
-          "label": "Educational Presentation",
-          "description": "Classroom teaching slides and knowledge explanation",
-          "prompt": "Create a popular science teaching courseware about \"Solar System and Planetary Exploration\" suitable for middle school classroom use, including:\n\n1. Overview of the Solar System\n2. Comparison of basic characteristics of the eight planets (size, distance, temperature, etc.)\n3. Earth's uniqueness - why it is suitable for life\n4. Important milestones in human space exploration\n5. Classroom interactive Q&A session (design 3-4 thinking questions)\n6. Extended reading recommendations\n\nStyle requirements: Vivid and lively, bright colors, content from shallow to deep, stimulating students' curiosity and desire to explore."
-        },
         "pptx-ai-intro": {
           "label": "Introduction to AI",
           "description": "Popular science presentation for understanding AI basics",
@@ -149,31 +114,6 @@
           "label": "Merge Multiple Tables",
           "description": "Merge multiple Excel files and standardize format",
           "prompt": "I have multiple Excel files that need to be merged and organized. Please help me:\n\n1. Merge data from multiple files into one table\n2. Standardize column names and data formats\n3. Remove duplicate data\n4. Generate a merged Excel file with data source markers"
-        }
-      }
-    },
-    "education": {
-      "label": "Education & Learning",
-      "prompts": {
-        "edu-english-words": {
-          "label": "English Vocabulary",
-          "description": "Efficiently memorize English words",
-          "prompt": "I am preparing for the CET-4 exam. Please help me organize a high-frequency core vocabulary learning list with the following requirements:\n\n1. Select 20 high-frequency must-know words\n2. Provide phonetic symbols, Chinese definitions, and a short example sentence for each word\n3. Group by theme (such as campus life, work, technology, etc.)\n4. Provide a quiz at the end to help me test my memory"
-        },
-        "edu-math-explain": {
-          "label": "Math Problem Explanation",
-          "description": "Detailed solution process for math problems",
-          "prompt": "Please explain the following mathematical knowledge in an easy-to-understand way:\n\nProblem: Solve the quadratic equation 2x² + 3x - 5 = 0\n\nRequirements:\n1. First review the general form of quadratic equations and the quadratic formula\n2. Show the complete substitution and calculation process step by step\n3. Analyze the nature of roots using the discriminant\n4. Finally verify if the answer is correct\n5. Provide a similar practice problem for me to consolidate"
-        },
-        "edu-essay-writing": {
-          "label": "Essay Writing Guidance",
-          "description": "Improve writing skills and techniques",
-          "prompt": "Please provide essay writing guidance on the topic \"My Most Unforgettable Trip\":\n\n1. First provide a clear writing outline (structural suggestions for introduction, body, and conclusion)\n2. Share 3 techniques to make the article more vivid (such as detailed description, sensory description, scene-based emotion)\n3. Write a sample opening paragraph to show how to attract readers\n4. List 5 good words and sentences that can be used in this essay\n5. Remind common writing problems and pitfalls to avoid"
-        },
-        "edu-knowledge-explain": {
-          "label": "Knowledge Explanation",
-          "description": "Explain complex knowledge in simple language",
-          "prompt": "Please explain the concept of \"photosynthesis\" in easy-to-understand language:\n\n1. Summarize what photosynthesis is in one sentence\n2. Explain the principle with everyday life analogies\n3. Draw a simple process of photosynthesis (text-based flowchart)\n4. Explain the importance of photosynthesis for Earth and humanity\n5. Propose 3 thinking questions to help me deepen my understanding"
         }
       }
     },

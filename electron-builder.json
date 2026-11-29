@@ -34,6 +34,10 @@
         "**/*",
         "!**/.env",
         "!**/.env.*",
+        "!**/.server.log",
+        "!**/.server.pid",
+        "!**/*.log",
+        "!**/*.pid",
         "!**/.venv",
         "!**/.venv/**"
       ]
@@ -134,7 +138,7 @@
     "artifactName": "Tianlai-Setup-${version}-x64.exe",
     "include": "scripts/nsis-installer.nsh"
   },
-  "electronVersion": "40.2.1",
+  "electronVersion": "40.10.6",
   "asarUnpack": [
     "node_modules/@anthropic-ai/claude-agent-sdk/**",
     "node_modules/@img/**",

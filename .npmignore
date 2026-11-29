@@ -12,6 +12,14 @@ build/*
 release/
 .DS_Store
 .env
+.env.*
+*.pem
+*.p12
+*.pfx
+*.key
+*.sqlite
+*.sqlite3
+*.db
 .claude/
 __pycache__/
 .codebuddy/

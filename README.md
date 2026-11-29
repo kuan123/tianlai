@@ -23,7 +23,7 @@
 
 ---
 
-**Tianlai** is an all-in-one personal assistant Agent derived from NetEase Youdao's open-source LobsterAI and maintained by the Tianlai community. It works around the clock to handle your everyday tasks — data analysis, making presentations, generating videos, writing documents, searching the web, sending emails, scheduling tasks, and more.
+**Tianlai** is an all-in-one personal assistant Agent derived from NetEase Youdao's open-source [LobsterAI](https://github.com/netease-youdao/LobsterAI) and maintained by the Tianlai community. It works around the clock to handle your everyday tasks — data analysis, making presentations, generating videos, writing documents, searching the web, sending emails, scheduling tasks, and more.
 
 At its core is **Cowork mode** — it executes tools, manipulates files, and runs commands in a local or sandboxed environment, all under your supervision. You can also chat with agent via Telegram, Discord, DingTalk or Feishu (Lark) and get work done from your phone anytime, anywhere.
 
@@ -69,6 +69,8 @@ npm run electron:dev
 
 The dev server runs at `http://localhost:5175` by default.
 
+For reproducible installs after the lockfile is committed, use `npm ci`. Model API keys are entered in Settings; do not commit exported provider files because they contain encrypted API keys. Choose a unique password when exporting and enter the same password when importing. Exports made by older versions used a fixed built-in password and should be treated as exposed; rotate the included API keys.
+
 ### Production Build
 
 ```bash
@@ -77,18 +79,6 @@ npm run build
 
 # ESLint check
 npm run lint
-```
-
-### Dependency Patches
-
-Some dependencies carry local fixes applied at install time via [patch-package](https://github.com/ds300/patch-package) (see `patches/`):
-
-- `@anthropic-ai/claude-agent-sdk` — switches the SDK's child process transport from `spawn` to `fork` for Electron/Windows compatibility.
-
-`npm install` applies patches automatically through the `postinstall` hook. If you upgrade a patched dependency, verify the patch still applies (install will fail loudly otherwise) and regenerate it with:
-
-```bash
-npx patch-package @anthropic-ai/claude-agent-sdk
 ```
 
 ## Packaging & Distribution
@@ -127,7 +117,7 @@ Offline/runtime source options for packaging:
 
 ## Architecture
 
-Tianlai uses Electron's strict process isolation. All cross-process communication goes through IPC.
+Tianlai separates its main and renderer processes with IPC. The main window uses context isolation and sandboxing; several legacy utility windows still use Node integration and are tracked in the [open-source release checklist](OPEN_SOURCE_CHECKLIST.md).
 
 ### Process Model
 
@@ -137,7 +127,7 @@ Tianlai uses Electron's strict process isolation. All cross-process communicatio
 - CoworkRunner — Claude Agent SDK execution engine
 - IM Gateways — DingTalk, Feishu, Telegram, Discord remote access
 - 40+ IPC channel handlers
-- Security: context isolation enabled, node integration disabled, sandbox enabled
+- Main window security: context isolation enabled, node integration disabled, sandbox enabled
 
 **Preload Script** (`src/main/preload.ts`):
 - Exposes `window.electron` API via `contextBridge`
@@ -397,10 +387,12 @@ The MIT license covers this repository's source code only. The model and voice a
 | Asset | Location | Terms |
 |-------|----------|-------|
 | Piper `zh_CN-xiao_ya-medium` TTS voice | `public/models/tts/vits-piper-zh_CN-xiao_ya-medium/` | Trained on the DataBaker BZNSYP dataset — **non-commercial use only** (see the `MODEL_CARD` in that directory) |
-| sherpa-onnx ASR models (`zipformer-wenetspeech`, `zipformer-small-ctc-zh`) | `public/models/asr/` | Trained on the [WenetSpeech](https://github.com/wenet-e2e/WenetSpeech) corpus — CC BY 4.0, **non-commercial purposes** |
+| sherpa-onnx ASR models (`zipformer-wenetspeech`, `zipformer-small-ctc-zh`) | `public/models/asr/` | The [WenetSpeech project](https://github.com/wenet-e2e/WenetSpeech) points to separate dataset terms. The precise rights for these weight files and their redistribution still need verification. |
 | GE2E speaker-verification encoder | `public/models/voiceprint/ge2e.onnx` | Exported from the pretrained weights of [CorentinJ/Real-Time-Voice-Cloning](https://github.com/CorentinJ/Real-Time-Voice-Cloning) (MIT project); export tooling in `docs/ge2e-onnx/` |
 
 If you plan to redistribute these assets or use them commercially, review the linked dataset terms and obtain the appropriate licenses first.
+
+Before publishing a fork or release, run `npm run check:oss` and review [the release checklist](OPEN_SOURCE_CHECKLIST.md). The checker cannot establish rights to bundled models, character art, fonts, or earlier Git history.
 
 ## License
 

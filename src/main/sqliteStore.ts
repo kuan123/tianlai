@@ -97,6 +97,13 @@ export class SqliteStore {
       );
     `);
 
+    // Existing databases predate agent selection. CREATE TABLE IF NOT EXISTS
+    // leaves their schema unchanged, so add the column before creating its index.
+    const coworkSessionCols = this.db.exec('PRAGMA table_info(cowork_sessions)');
+    if (!(coworkSessionCols[0]?.values ?? []).some((row) => row[1] === 'agent_id')) {
+      this.db.run("ALTER TABLE cowork_sessions ADD COLUMN agent_id TEXT DEFAULT ''");
+    }
+
     this.db.run(`
       CREATE TABLE IF NOT EXISTS cowork_messages (
         id TEXT PRIMARY KEY,
