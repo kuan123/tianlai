@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> · 中文
+  <a href="README.md">English</a> · 中文 · <a href="README_ja.md">日本語</a> · <a href="README_ko.md">한국어</a> · <a href="README_fr.md">Français</a> · <a href="README_ru.md">Русский</a> · <a href="README_es.md">Español</a>
 </p>
 
 ---
@@ -74,7 +74,7 @@ Tianlai 的核心是 **Cowork 模式**，它能在本地或沙箱环境中执行
 
 ```bash
 # 克隆仓库
-git clone https://github.com/tianlai/Tianlai.git
+git clone https://github.com/kuan123/tianlai.git
 cd tianlai
 
 # 安装依赖
@@ -418,7 +418,9 @@ MIT 许可证仅覆盖本仓库源代码。`public/models/` 下随包分发的�
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=tianlai/Tianlai&type=date&legend=top-left)](https://www.star-history.com/#tianlai/Tianlai&type=date&legend=top-left)
+[![GitHub Stars](https://img.shields.io/github/stars/kuan123/tianlai?style=social)](https://github.com/kuan123/tianlai/stargazers)
+
+[![Star History Chart](https://api.star-history.com/svg?repos=kuan123/tianlai&type=Date)](https://www.star-history.com/#kuan123/tianlai&Date)
 
 
 ---

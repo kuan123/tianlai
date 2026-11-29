@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  English · <a href="README_zh.md">中文</a>
+  English · <a href="README_zh.md">中文</a> · <a href="README_ja.md">日本語</a> · <a href="README_ko.md">한국어</a> · <a href="README_fr.md">Français</a> · <a href="README_ru.md">Русский</a> · <a href="README_es.md">Español</a>
 </p>
 
 ---
@@ -74,7 +74,7 @@ See the format guides for [ASR](public/models/asr/README.md), [TTS](public/model
 
 ```bash
 # Clone the repository
-git clone https://github.com/tianlai/Tianlai.git
+git clone https://github.com/kuan123/tianlai.git
 cd tianlai
 
 # Install dependencies
@@ -418,7 +418,9 @@ Before publishing a fork or release, run `npm run check:oss` and review [the rel
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=tianlai/Tianlai&type=date&legend=top-left)](https://www.star-history.com/#tianlai/Tianlai&type=date&legend=top-left)
+[![GitHub Stars](https://img.shields.io/github/stars/kuan123/tianlai?style=social)](https://github.com/kuan123/tianlai/stargazers)
+
+[![Star History Chart](https://api.star-history.com/svg?repos=kuan123/tianlai&type=Date)](https://www.star-history.com/#kuan123/tianlai&Date)
 
 ---
 
