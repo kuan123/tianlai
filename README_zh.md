@@ -39,12 +39,29 @@ Tianlai 的核心是 **Cowork 模式**，它能在本地或沙箱环境中执行
 - **权限门控** — 所有敏感工具调用需用户明确批准后执行
 - **跨平台** — macOS（Intel + Apple Silicon）、Windows、Linux 桌面端，配合 IM 实现移动端覆盖
 - **数据本地化** — SQLite 本地存储，聊天记录和配置不离开你的设备
+- **桌面语音助手** — 全局快捷键语音输入、会议转写、语音对话、本地 ASR 识别，以及离线 Piper TTS 或已配置的在线音色播报
+- **虚拟形象** — 桌面 VRM 虚拟人或精灵图桌宠，播报时同步口型，并可扩展 BVH 动作
+- **按目录扩展模型** — ASR 模型、TTS 音色、VRM 形象、动作和桌宠分别放入对应目录；支持的用户资源无需修改代码即可被发现
 
 ## 工作原理
 
 <p align="center">
   <img src="docs/res/architecture_zh.png" alt="Architecture" width="500">
 </p>
+
+## 扩展语音与虚拟形象资源
+
+仓库内置资源放在 `public/models/` 的对应目录。已安装应用的自定义资源应放在 Electron 的 `userData` 目录下，无需修改安装目录。天籁会扫描这些目录并监听用户资源的变化，符合格式的模型会出现在相应设置页或形象列表，无需重新打包。Windows 默认 `userData` 路径是 `%APPDATA%\Tianlai`；如果安装时选择了自定义数据目录，以该目录为准。
+
+| 资源 | 用户目录 | 必需文件 |
+| --- | --- | --- |
+| 语音识别（ASR） | `userData/asr/<id>/` | `tokens.txt`，以及受支持的 transducer（`encoder`/`decoder`/`joiner` ONNX）或 CTC（`model*.onnx`）布局；`asr.json` 可选 |
+| 离线 Piper 音色（TTS） | `userData/tts/<id>/` | `*.onnx`、`tokens.txt`，以及 `lexicon.txt` 或 `espeak-ng-data/`；`voice.json` 可选 |
+| VRM 虚拟人 | `userData/vrm/<id>/` | `*.vrm`；`vrm.json` 和 `thumb.png` 可选 |
+| 虚拟人动作 | `userData/bvh/<id>/` | `*.bvh`；`motion.json` 可选 |
+| 精灵图桌宠 | `userData/pets/<id>/` | `pet.json` 与其中引用的图集（通常是 `spritesheet.webp`） |
+
+具体格式见 [ASR](public/models/asr/README.md)、[TTS](public/models/tts/README.md)、[VRM](public/models/vrm/README.md) 和 [BVH 动作](public/models/bvh/README.md) 说明。此目录机制用于本地语音和形象资源；云端大模型及在线音色服务在设置页配置。
 
 ## 快速开始
 

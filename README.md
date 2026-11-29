@@ -39,12 +39,29 @@ At its core is **Cowork mode** — it executes tools, manipulates files, and run
 - **Permission Gating** — All tool invocations require explicit user approval before execution
 - **Cross-Platform** — macOS (Intel + Apple Silicon), Windows, Linux desktop, plus mobile coverage via IM
 - **Local Data** — SQLite storage keeps your chat history and configuration on your device
+- **Voice Assistant** — Global shortcut voice input, meeting transcription, voice conversations, local ASR, and spoken replies through offline Piper TTS or configured online voices
+- **Virtual Avatar** — VRM characters or sprite pets on the desktop, with lip sync during speech and expandable BVH motion sets
+- **Directory-Based Model Extensions** — Add supported ASR models, TTS voices, VRM characters, motions, and pets in their own folders; user-added assets are discovered without changing application code
 
 ## How It Works
 
 <p align="center">
   <img src="docs/res/architecture_en.png" alt="Architecture" width="500">
 </p>
+
+## Extending Voice and Avatar Assets
+
+Built-in assets live under `public/models/` in the source tree. For a local installation, place new assets under the corresponding folder in Electron's `userData` directory instead. Tianlai scans these folders and watches user-added assets for changes, so supported models appear in the relevant settings or avatar lists without rebuilding the app. On Windows the default `userData` location is `%APPDATA%\Tianlai`; an installer-selected custom data directory takes precedence.
+
+| Asset | User folder | Minimum files |
+| --- | --- | --- |
+| Speech recognition (ASR) | `userData/asr/<id>/` | `tokens.txt` plus a supported transducer (`encoder`/`decoder`/`joiner` ONNX files) or CTC (`model*.onnx`) layout; optional `asr.json` |
+| Offline Piper voice (TTS) | `userData/tts/<id>/` | `*.onnx`, `tokens.txt`, and `lexicon.txt` or `espeak-ng-data/`; optional `voice.json` |
+| VRM character | `userData/vrm/<id>/` | `*.vrm`; optional `vrm.json` and `thumb.png` |
+| Character motion | `userData/bvh/<id>/` | `*.bvh`; optional `motion.json` |
+| Sprite pet | `userData/pets/<id>/` | `pet.json` and the referenced sprite sheet (normally `spritesheet.webp`) |
+
+See the format guides for [ASR](public/models/asr/README.md), [TTS](public/models/tts/README.md), [VRM](public/models/vrm/README.md), and [BVH motions](public/models/bvh/README.md). This folder mechanism is for local speech and avatar assets; cloud LLM models and online voice providers are configured in Settings.
 
 ## Quick Start
 
