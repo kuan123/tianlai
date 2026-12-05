@@ -27,6 +27,19 @@
 
 Tianlai 的核心是 **Cowork 模式**，它能在本地或沙箱环境中执行工具、操作文件、运行命令，一切都在你的监督下自主完成。此外，Tianlai 支持通过钉钉、飞书、Telegram、Discord 等 IM 平台远程触发，让你在手机上也能随时指挥 Agent 工作。
 
+## 应用预览
+
+<p align="center">
+  <a href="docs/res/screenshots/avatar.png"><img src="docs/res/screenshots/avatar.png" alt="虚拟形象预览" width="800"></a><br>
+  <em>虚拟形象与动作控制</em>
+</p>
+
+| 语音管理 | 内置技能 |
+| :---: | :---: |
+| <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="语音模式与降噪设置" width="420"></a> | <a href="docs/res/screenshots/skills.png"><img src="docs/res/screenshots/skills.png" alt="内置技能列表" width="420"></a> |
+
+点击图片可查看原尺寸。
+
 ## 核心特性
 
 - **全场景办公助理** — 数据分析、PPT 制作、视频生成、文档撰写、Web 搜索、邮件收发，覆盖日常办公全流程

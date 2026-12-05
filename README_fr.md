@@ -25,6 +25,19 @@
 
 Son **mode Cowork** exécute des outils, manipule des fichiers et lance des commandes sur votre machine ou dans un environnement isolé, sous votre supervision. Vous pouvez également lui confier du travail depuis votre téléphone via Telegram, Discord, DingTalk ou Feishu (Lark).
 
+## Aperçu de l'application
+
+<p align="center">
+  <a href="docs/res/screenshots/avatar.png"><img src="docs/res/screenshots/avatar.png" alt="Aperçu de l'avatar virtuel" width="800"></a><br>
+  <em>Avatars virtuels et commandes de mouvement</em>
+</p>
+
+| Commandes vocales | Compétences intégrées |
+| :---: | :---: |
+| <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="Modes vocaux et réduction du bruit" width="420"></a> | <a href="docs/res/screenshots/skills.png"><img src="docs/res/screenshots/skills.png" alt="Liste des compétences intégrées" width="420"></a> |
+
+Cliquez sur une image pour l'afficher en taille réelle.
+
 ## Fonctionnalités principales
 
 - **Assistant de productivité polyvalent** — Analyse de données, présentations, vidéos, documents, recherche Web et courriel

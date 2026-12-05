@@ -25,6 +25,19 @@
 
 핵심인 **Cowork 모드**는 사용자의 감독 아래 로컬 또는 격리된 환경에서 도구 실행, 파일 조작, 명령 실행을 수행합니다. Telegram, Discord, DingTalk, Feishu(Lark)를 통해 휴대전화에서도 Agent에게 작업을 요청할 수 있습니다.
 
+## 앱 미리보기
+
+<p align="center">
+  <a href="docs/res/screenshots/avatar.png"><img src="docs/res/screenshots/avatar.png" alt="가상 아바타 미리보기" width="800"></a><br>
+  <em>가상 아바타와 동작 제어</em>
+</p>
+
+| 음성 설정 | 내장 스킬 |
+| :---: | :---: |
+| <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="음성 모드와 소음 감소 설정" width="420"></a> | <a href="docs/res/screenshots/skills.png"><img src="docs/res/screenshots/skills.png" alt="내장 스킬 목록" width="420"></a> |
+
+이미지를 클릭하면 원본 크기로 볼 수 있습니다.
+
 ## 주요 기능
 
 - **종합 생산성 도우미** — 데이터 분석, PPT, 동영상, 문서, 웹 검색, 이메일 등 다양한 업무 지원

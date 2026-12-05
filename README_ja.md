@@ -25,6 +25,19 @@
 
 中心となる **Cowork モード** は、利用者の監督のもとでツールの実行、ファイル操作、コマンド実行をローカル環境またはサンドボックス内で行います。Telegram、Discord、DingTalk、Feishu（Lark）から話しかけ、スマートフォンから作業を依頼することもできます。
 
+## アプリのプレビュー
+
+<p align="center">
+  <a href="docs/res/screenshots/avatar.png"><img src="docs/res/screenshots/avatar.png" alt="バーチャルアバターのプレビュー" width="800"></a><br>
+  <em>バーチャルアバターとモーション操作</em>
+</p>
+
+| 音声設定 | 組み込みスキル |
+| :---: | :---: |
+| <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="音声モードとノイズ低減の設定" width="420"></a> | <a href="docs/res/screenshots/skills.png"><img src="docs/res/screenshots/skills.png" alt="組み込みスキルの一覧" width="420"></a> |
+
+画像をクリックすると元のサイズで表示できます。
+
 ## 主な機能
 
 - **総合的な生産性支援** — データ分析、PPT、動画、文書、Web 検索、メールなどに対応

@@ -27,6 +27,19 @@
 
 At its core is **Cowork mode** — it executes tools, manipulates files, and runs commands in a local or sandboxed environment, all under your supervision. You can also chat with agent via Telegram, Discord, DingTalk or Feishu (Lark) and get work done from your phone anytime, anywhere.
 
+## App Preview
+
+<p align="center">
+  <a href="docs/res/screenshots/avatar.png"><img src="docs/res/screenshots/avatar.png" alt="Virtual avatar preview" width="800"></a><br>
+  <em>Virtual avatars with motion controls</em>
+</p>
+
+| Voice controls | Built-in skills |
+| :---: | :---: |
+| <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="Voice mode and noise reduction settings" width="420"></a> | <a href="docs/res/screenshots/skills.png"><img src="docs/res/screenshots/skills.png" alt="Built-in skills gallery" width="420"></a> |
+
+Click an image to view it at full size.
+
 ## Key Features
 
 - **All-in-One Productivity Assistant** — Data analysis, PPT creation, video generation, document writing, web search, email — covers the full range of daily work

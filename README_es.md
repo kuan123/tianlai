@@ -25,6 +25,19 @@
 
 Su función principal, el **modo Cowork**, ejecuta herramientas y comandos y trabaja con archivos en el equipo local o en un entorno aislado, bajo la supervisión del usuario. También puedes pedirle tareas desde el teléfono mediante Telegram, Discord, DingTalk o Feishu (Lark).
 
+## Vista previa de la aplicación
+
+<p align="center">
+  <a href="docs/res/screenshots/avatar.png"><img src="docs/res/screenshots/avatar.png" alt="Vista previa del avatar virtual" width="800"></a><br>
+  <em>Avatares virtuales y controles de movimiento</em>
+</p>
+
+| Controles de voz | Habilidades integradas |
+| :---: | :---: |
+| <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="Modos de voz y reducción de ruido" width="420"></a> | <a href="docs/res/screenshots/skills.png"><img src="docs/res/screenshots/skills.png" alt="Galería de habilidades integradas" width="420"></a> |
+
+Haz clic en una imagen para verla a tamaño completo.
+
 ## Funciones principales
 
 - **Asistente de productividad integral** — Análisis de datos, presentaciones, vídeos, documentos, búsqueda web y correo electrónico
