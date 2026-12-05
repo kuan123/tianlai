@@ -29,40 +29,69 @@ At its core is **Cowork mode** — it executes tools, manipulates files, and run
 
 ## App Preview
 
-### Voice and avatar in action
+### Voice mode: chat and tasks
+
+Chat mode keeps the conversation flowing; task mode can carry out requests with tool approvals. Choose the default in voice settings and switch modes during a call.
 
 <p align="center">
-  <a href="docs/res/screenshots/stage-conversation.jpg"><img src="docs/res/screenshots/stage-conversation.jpg" alt="Virtual presenter speaking on the full-screen stage with live captions and conversation history" width="900"></a><br>
-  <em>Full-screen stage with a virtual presenter, conversation history, and live captions</em>
+  <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="Choose chat mode or task mode in voice settings" width="800"></a><br>
+  <em>Choose chat mode or task mode in voice settings</em>
 </p>
 
-| Desktop avatar speaking | Voice input | Meeting mode |
+<p align="center">
+  <a href="docs/res/screenshots/voice-task-mode.jpg"><img src="docs/res/screenshots/voice-task-mode.jpg" alt="Task mode: voice input, task execution, and progress on the desktop avatar" width="900"></a><br>
+  <em>Task mode: voice input, task execution, and progress on the desktop avatar</em>
+</p>
+
+| Voice input | Meeting transcription | Shortcut panel |
 | :---: | :---: | :---: |
-| <a href="docs/res/screenshots/avatar-speaking.png"><img src="docs/res/screenshots/avatar-speaking.png" alt="Desktop avatar speaking with synchronized captions" width="240"></a> | <a href="docs/res/screenshots/voice-input.png"><img src="docs/res/screenshots/voice-input.png" alt="Voice input recording state" width="240"></a> | <a href="docs/res/screenshots/meeting.png"><img src="docs/res/screenshots/meeting.png" alt="Meeting recording state" width="240"></a> |
+| <a href="docs/res/screenshots/voice-input.png"><img src="docs/res/screenshots/voice-input.png" alt="Voice input" width="240"></a> | <a href="docs/res/screenshots/meeting.png"><img src="docs/res/screenshots/meeting.png" alt="Meeting transcription" width="240"></a> | <a href="docs/res/screenshots/feature-hub.png"><img src="docs/res/screenshots/feature-hub.png" alt="Shortcut panel" width="240"></a> |
+
+The shortcut panel opens with Win+Alt+H by default; check Settings for the active shortcut.
+
+### Matters and timeline
+
+Voice recordings and notes appear on the timeline. Tianlai groups related records into matters and can include emails archived to a matter; each matter keeps a summary and its source fragments in time order. Feishu and other IM integrations provide remote access to the assistant.
 
 <p align="center">
-  <a href="docs/res/screenshots/feature-hub.png"><img src="docs/res/screenshots/feature-hub.png" alt="Feature hub with voice input, meeting mode and other shortcuts" width="620"></a><br>
-  <em>Feature hub — Win+Alt+H by default; check Settings for the active shortcut</em>
+  <a href="docs/res/screenshots/matters-board.jpg"><img src="docs/res/screenshots/matters-board.jpg" alt="Matters collect related work into an overview" width="900"></a><br>
+  <em>Matters collect related work into an overview</em>
 </p>
 
-### Make it your own
+| Matter summary | Voice and email fragments in time order |
+| :---: | :---: |
+| <a href="docs/res/screenshots/matter-summary.jpg"><img src="docs/res/screenshots/matter-summary.jpg" alt="Matter summary" width="420"></a> | <a href="docs/res/screenshots/matter-fragments.jpg"><img src="docs/res/screenshots/matter-fragments.jpg" alt="Voice and email fragments in time order" width="420"></a> |
+
+### Virtual avatar: desktop and stage
+
+The lower-right desktop avatar speaks replies and task progress. Open the full-screen stage for a more immersive voice conversation with captions and history.
 
 <p align="center">
-  <a href="docs/res/screenshots/avatar-gallery.jpg"><img src="docs/res/screenshots/avatar-gallery.jpg" alt="Virtual avatar gallery with character preview and motion controls" width="800"></a><br>
-  <em>Choose a virtual avatar and preview its motions</em>
+  <a href="docs/res/screenshots/avatar-speaking.png"><img src="docs/res/screenshots/avatar-speaking.png" alt="Desktop avatar speaking with captions" width="240"></a><br>
+  <em>Desktop avatar speaking with captions</em>
 </p>
 
-| Voice controls | TTS voices |
-| :---: | :---: |
-| <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="Voice mode and noise reduction settings" width="420"></a> | <a href="docs/res/screenshots/tts-voices.jpg"><img src="docs/res/screenshots/tts-voices.jpg" alt="Offline and online voice choices in Settings" width="420"></a> |
+<p align="center">
+  <a href="docs/res/screenshots/stage-conversation.jpg"><img src="docs/res/screenshots/stage-conversation.jpg" alt="Full-screen stage with conversation history and live captions" width="900"></a><br>
+  <em>Full-screen stage with conversation history and live captions</em>
+</p>
 
-| TTS engines | ASR models |
-| :---: | :---: |
-| <a href="docs/res/screenshots/tts-engines.jpg"><img src="docs/res/screenshots/tts-engines.jpg" alt="Selectable speech synthesis engines" width="420"></a> | <a href="docs/res/screenshots/asr-models.jpg"><img src="docs/res/screenshots/asr-models.jpg" alt="Available speech recognition models" width="420"></a> |
+### Extend ASR, TTS, VRM, and BVH
+
+Add supported speech recognition models, offline voices, virtual characters, and motions to the corresponding folders under `userData/asr/`, `userData/tts/`, `userData/vrm/`, and `userData/bvh/`. Tianlai discovers them without rebuilding; see the format guides below.
 
 <p align="center">
-  <a href="docs/res/screenshots/skills.png"><img src="docs/res/screenshots/skills.png" alt="Built-in skills gallery" width="800"></a><br>
-  <em>Built-in skills extend what the assistant can do</em>
+  <a href="docs/res/screenshots/avatar-gallery.jpg"><img src="docs/res/screenshots/avatar-gallery.jpg" alt="Choose VRM avatars and preview their motions" width="800"></a><br>
+  <em>Choose VRM avatars and preview their motions</em>
+</p>
+
+| TTS voices | TTS engines |
+| :---: | :---: |
+| <a href="docs/res/screenshots/tts-voices.jpg"><img src="docs/res/screenshots/tts-voices.jpg" alt="TTS voices" width="420"></a> | <a href="docs/res/screenshots/tts-engines.jpg"><img src="docs/res/screenshots/tts-engines.jpg" alt="TTS engines" width="420"></a> |
+
+<p align="center">
+  <a href="docs/res/screenshots/asr-models.jpg"><img src="docs/res/screenshots/asr-models.jpg" alt="ASR models" width="800"></a><br>
+  <em>ASR models</em>
 </p>
 
 Click an image to view it at full size.
@@ -79,8 +108,9 @@ Click an image to view it at full size.
 - **Permission Gating** — All tool invocations require explicit user approval before execution
 - **Cross-Platform** — macOS (Intel + Apple Silicon), Windows, Linux desktop, plus mobile coverage via IM
 - **Local Data** — SQLite storage keeps your chat history and configuration on your device
-- **Voice Assistant** — Global shortcut voice input, meeting transcription, voice conversations, local ASR, and spoken replies through offline Piper TTS or configured online voices
-- **Virtual Avatar** — VRM characters or sprite pets on the desktop, with lip sync during speech and expandable BVH motion sets
+- **Voice Assistant** — Switch between chat mode and task mode, use global shortcut voice input and meeting transcription, and hear replies through offline Piper TTS or configured online voices
+- **Matters & Timeline** — Review voice recordings and notes by time; group related records into matters with summaries and archived emails
+- **Virtual Avatar** — Follow spoken replies and task progress from the lower-right desktop avatar, or interact on a full-screen stage; VRM characters support lip sync and expandable BVH motions
 - **Directory-Based Model Extensions** — Add supported ASR models, TTS voices, VRM characters, motions, and pets in their own folders; user-added assets are discovered without changing application code
 
 ## How It Works

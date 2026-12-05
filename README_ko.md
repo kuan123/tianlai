@@ -27,40 +27,69 @@
 
 ## 앱 미리보기
 
-### 음성과 아바타 사용 모습
+### 음성 모드: 대화와 작업
+
+채팅 모드는 대화를 이어가고, 작업 모드는 권한 확인 후 도구를 사용해 요청을 수행합니다. 음성 설정에서 기본 모드를 고르고 통화 중에도 전환할 수 있습니다.
 
 <p align="center">
-  <a href="docs/res/screenshots/stage-conversation.jpg"><img src="docs/res/screenshots/stage-conversation.jpg" alt="대화 기록과 실시간 자막이 표시되는 전체 화면 무대" width="900"></a><br>
-  <em>가상 진행자, 대화 기록, 실시간 자막</em>
+  <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="음성 설정에서 채팅 모드 또는 작업 모드 선택" width="800"></a><br>
+  <em>음성 설정에서 채팅 모드 또는 작업 모드 선택</em>
 </p>
 
-| 데스크톱 아바타 음성 안내 | 음성 입력 | 회의 모드 |
+<p align="center">
+  <a href="docs/res/screenshots/voice-task-mode.jpg"><img src="docs/res/screenshots/voice-task-mode.jpg" alt="작업 모드의 음성 입력, 실행 상태, 데스크톱 아바타의 진행 안내" width="900"></a><br>
+  <em>작업 모드의 음성 입력, 실행 상태, 데스크톱 아바타의 진행 안내</em>
+</p>
+
+| 음성 입력 | 회의 기록 | 단축 기능 패널 |
 | :---: | :---: | :---: |
-| <a href="docs/res/screenshots/avatar-speaking.png"><img src="docs/res/screenshots/avatar-speaking.png" alt="자막과 입 모양을 동기화하며 말하는 데스크톱 아바타" width="240"></a> | <a href="docs/res/screenshots/voice-input.png"><img src="docs/res/screenshots/voice-input.png" alt="음성 입력 녹음 중 화면" width="240"></a> | <a href="docs/res/screenshots/meeting.png"><img src="docs/res/screenshots/meeting.png" alt="회의 녹음 중 화면" width="240"></a> |
+| <a href="docs/res/screenshots/voice-input.png"><img src="docs/res/screenshots/voice-input.png" alt="음성 입력" width="240"></a> | <a href="docs/res/screenshots/meeting.png"><img src="docs/res/screenshots/meeting.png" alt="회의 기록" width="240"></a> | <a href="docs/res/screenshots/feature-hub.png"><img src="docs/res/screenshots/feature-hub.png" alt="단축 기능 패널" width="240"></a> |
+
+단축 기능 패널의 기본 단축키는 Win+Alt+H이며 실제 설정은 앱에서 확인할 수 있습니다.
+
+### 사항과 타임라인
+
+음성 기록과 메모는 타임라인에 나타납니다. 관련 기록은 사항으로 묶이고 보관한 이메일도 추가할 수 있습니다. 각 사항에는 요약과 시간순 원본 기록이 남습니다. Feishu 등의 IM에서는 도우미를 원격으로 사용할 수 있습니다.
 
 <p align="center">
-  <a href="docs/res/screenshots/feature-hub.png"><img src="docs/res/screenshots/feature-hub.png" alt="음성 입력과 회의 모드 등의 기능 목록" width="620"></a><br>
-  <em>기능 목록: 기본 단축키는 Win+Alt+H이며 실제 단축키는 설정에서 확인</em>
+  <a href="docs/res/screenshots/matters-board.jpg"><img src="docs/res/screenshots/matters-board.jpg" alt="관련 업무를 모아 보는 사항 목록" width="900"></a><br>
+  <em>관련 업무를 모아 보는 사항 목록</em>
 </p>
 
-### 나만의 도우미 설정
+| 사항 요약 | 시간순 음성 및 이메일 기록 |
+| :---: | :---: |
+| <a href="docs/res/screenshots/matter-summary.jpg"><img src="docs/res/screenshots/matter-summary.jpg" alt="사항 요약" width="420"></a> | <a href="docs/res/screenshots/matter-fragments.jpg"><img src="docs/res/screenshots/matter-fragments.jpg" alt="시간순 음성 및 이메일 기록" width="420"></a> |
+
+### 가상 아바타: 데스크톱과 무대
+
+오른쪽 아래 아바타가 답변과 작업 진행 상황을 읽어 줍니다. 전체 화면 무대에서는 자막과 대화 기록을 보며 음성으로 대화할 수 있습니다.
 
 <p align="center">
-  <a href="docs/res/screenshots/avatar-gallery.jpg"><img src="docs/res/screenshots/avatar-gallery.jpg" alt="아바타 목록과 미리보기 및 동작 제어" width="800"></a><br>
-  <em>아바타를 선택하고 동작을 미리보기</em>
+  <a href="docs/res/screenshots/avatar-speaking.png"><img src="docs/res/screenshots/avatar-speaking.png" alt="데스크톱 아바타의 음성 안내와 자막" width="240"></a><br>
+  <em>데스크톱 아바타의 음성 안내와 자막</em>
 </p>
 
-| 음성 설정 | TTS 음색 |
-| :---: | :---: |
-| <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="음성 모드와 소음 감소 설정" width="420"></a> | <a href="docs/res/screenshots/tts-voices.jpg"><img src="docs/res/screenshots/tts-voices.jpg" alt="오프라인 및 온라인 음색 목록" width="420"></a> |
+<p align="center">
+  <a href="docs/res/screenshots/stage-conversation.jpg"><img src="docs/res/screenshots/stage-conversation.jpg" alt="대화 기록과 실시간 자막이 있는 전체 화면 무대" width="900"></a><br>
+  <em>대화 기록과 실시간 자막이 있는 전체 화면 무대</em>
+</p>
 
-| TTS 엔진 | ASR 모델 |
-| :---: | :---: |
-| <a href="docs/res/screenshots/tts-engines.jpg"><img src="docs/res/screenshots/tts-engines.jpg" alt="선택 가능한 음성 합성 엔진" width="420"></a> | <a href="docs/res/screenshots/asr-models.jpg"><img src="docs/res/screenshots/asr-models.jpg" alt="사용 가능한 음성 인식 모델" width="420"></a> |
+### ASR, TTS, VRM, BVH 확장
+
+지원되는 음성 인식 모델, 오프라인 음색, 아바타, 동작을 각각 `userData/asr/`, `userData/tts/`, `userData/vrm/`, `userData/bvh/`에 넣으면 다시 빌드하지 않고 사용할 수 있습니다. 형식은 아래 안내를 참고하세요.
 
 <p align="center">
-  <a href="docs/res/screenshots/skills.png"><img src="docs/res/screenshots/skills.png" alt="내장 스킬 목록" width="800"></a><br>
-  <em>내장 스킬로 도우미 기능 확장</em>
+  <a href="docs/res/screenshots/avatar-gallery.jpg"><img src="docs/res/screenshots/avatar-gallery.jpg" alt="VRM 아바타 선택과 동작 미리보기" width="800"></a><br>
+  <em>VRM 아바타 선택과 동작 미리보기</em>
+</p>
+
+| TTS 음색 | TTS 엔진 |
+| :---: | :---: |
+| <a href="docs/res/screenshots/tts-voices.jpg"><img src="docs/res/screenshots/tts-voices.jpg" alt="TTS 음색" width="420"></a> | <a href="docs/res/screenshots/tts-engines.jpg"><img src="docs/res/screenshots/tts-engines.jpg" alt="TTS 엔진" width="420"></a> |
+
+<p align="center">
+  <a href="docs/res/screenshots/asr-models.jpg"><img src="docs/res/screenshots/asr-models.jpg" alt="ASR 모델" width="800"></a><br>
+  <em>ASR 모델</em>
 </p>
 
 이미지를 클릭하면 원본 크기로 볼 수 있습니다.
@@ -77,8 +106,9 @@
 - **권한 확인** — 모든 도구 호출은 실행 전에 사용자의 명시적 승인이 필요
 - **크로스 플랫폼** — macOS(Intel/Apple Silicon), Windows, Linux 및 IM을 통한 모바일 접근
 - **로컬 데이터** — 채팅 기록과 설정을 기기의 SQLite에 저장
-- **음성 비서** — 전역 단축키 음성 입력, 회의 전사, 음성 대화, 로컬 ASR, 오프라인 Piper TTS 또는 설정한 온라인 음성으로 답변 읽기
-- **가상 아바타** — 데스크톱 VRM 캐릭터 또는 스프라이트 펫, 발화 시 립싱크와 확장 가능한 BVH 동작 지원
+- **음성 비서** — 채팅 모드와 작업 모드를 전환하고, 단축키 음성 입력과 회의 전사를 사용하며, 오프라인 Piper TTS 또는 설정한 온라인 음성으로 답변을 듣기
+- **사항과 타임라인** — 음성 기록과 메모를 시간순으로 보고 관련 내용을 요약된 사항으로 묶으며 보관한 이메일도 추가
+- **가상 아바타** — 오른쪽 아래에서 답변과 작업 진행을 읽어 주고 전체 화면 무대에서도 대화 가능. VRM 립싱크와 확장 가능한 BVH 동작 지원
 - **폴더 기반 모델 확장** — 지원되는 ASR 모델, TTS 음성, VRM 캐릭터, 동작, 펫을 전용 폴더에 추가하면 코드 변경 없이 인식
 
 ## 작동 방식

@@ -27,40 +27,69 @@
 
 ## Как выглядит приложение
 
-### Голос и аватар в действии
+### Голосовой режим: общение и задачи
+
+Режим чата поддерживает диалог, а режим задач выполняет поручения с подтверждением доступа к инструментам. Режим по умолчанию выбирается в настройках голоса; переключаться можно и во время разговора.
 
 <p align="center">
-  <a href="docs/res/screenshots/stage-conversation.jpg"><img src="docs/res/screenshots/stage-conversation.jpg" alt="Виртуальная ведущая, история диалога и субтитры на полноэкранной сцене" width="900"></a><br>
+  <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="Выбор режима чата или задач в настройках голоса" width="800"></a><br>
+  <em>Выбор режима чата или задач в настройках голоса</em>
+</p>
+
+<p align="center">
+  <a href="docs/res/screenshots/voice-task-mode.jpg"><img src="docs/res/screenshots/voice-task-mode.jpg" alt="Голосовой ввод, выполнение задачи и ход работы у настольного аватара" width="900"></a><br>
+  <em>Голосовой ввод, выполнение задачи и ход работы у настольного аватара</em>
+</p>
+
+| Голосовой ввод | Расшифровка встречи | Панель быстрых действий |
+| :---: | :---: | :---: |
+| <a href="docs/res/screenshots/voice-input.png"><img src="docs/res/screenshots/voice-input.png" alt="Голосовой ввод" width="240"></a> | <a href="docs/res/screenshots/meeting.png"><img src="docs/res/screenshots/meeting.png" alt="Расшифровка встречи" width="240"></a> | <a href="docs/res/screenshots/feature-hub.png"><img src="docs/res/screenshots/feature-hub.png" alt="Панель быстрых действий" width="240"></a> |
+
+Панель быстрых действий по умолчанию открывается через Win+Alt+H; действующее сочетание указано в настройках.
+
+### Темы и хронология
+
+Голосовые записи и заметки появляются в хронологии. Связанные записи объединяются в темы; архивные письма также можно добавить к теме. Для каждой темы сохраняются сводка и источники по времени. Feishu и другие мессенджеры дают удалённый доступ к помощнику.
+
+<p align="center">
+  <a href="docs/res/screenshots/matters-board.jpg"><img src="docs/res/screenshots/matters-board.jpg" alt="Обзор тем, объединяющих связанные дела" width="900"></a><br>
+  <em>Обзор тем, объединяющих связанные дела</em>
+</p>
+
+| Сводка по теме | Голосовые записи и письма по времени |
+| :---: | :---: |
+| <a href="docs/res/screenshots/matter-summary.jpg"><img src="docs/res/screenshots/matter-summary.jpg" alt="Сводка по теме" width="420"></a> | <a href="docs/res/screenshots/matter-fragments.jpg"><img src="docs/res/screenshots/matter-fragments.jpg" alt="Голосовые записи и письма по времени" width="420"></a> |
+
+### Виртуальный аватар: на рабочем столе и сцене
+
+Аватар в правом нижнем углу озвучивает ответы и ход задачи. На полноэкранной сцене можно общаться голосом с субтитрами и историей диалога.
+
+<p align="center">
+  <a href="docs/res/screenshots/avatar-speaking.png"><img src="docs/res/screenshots/avatar-speaking.png" alt="Настольный аватар говорит с субтитрами" width="240"></a><br>
+  <em>Настольный аватар говорит с субтитрами</em>
+</p>
+
+<p align="center">
+  <a href="docs/res/screenshots/stage-conversation.jpg"><img src="docs/res/screenshots/stage-conversation.jpg" alt="Полноэкранная сцена с историей диалога и субтитрами" width="900"></a><br>
   <em>Полноэкранная сцена с историей диалога и субтитрами</em>
 </p>
 
-| Озвучивание настольным аватаром | Голосовой ввод | Режим встречи |
-| :---: | :---: | :---: |
-| <a href="docs/res/screenshots/avatar-speaking.png"><img src="docs/res/screenshots/avatar-speaking.png" alt="Настольный аватар говорит с синхронными субтитрами" width="240"></a> | <a href="docs/res/screenshots/voice-input.png"><img src="docs/res/screenshots/voice-input.png" alt="Запись голосового ввода" width="240"></a> | <a href="docs/res/screenshots/meeting.png"><img src="docs/res/screenshots/meeting.png" alt="Запись встречи" width="240"></a> |
+### Расширение ASR, TTS, VRM и BVH
+
+Добавьте совместимые модели распознавания речи, локальные голоса, аватары и движения в `userData/asr/`, `userData/tts/`, `userData/vrm/` и `userData/bvh/`. Tianlai обнаружит их без пересборки; форматы описаны ниже.
 
 <p align="center">
-  <a href="docs/res/screenshots/feature-hub.png"><img src="docs/res/screenshots/feature-hub.png" alt="Панель функций с голосовым вводом и режимом встречи" width="620"></a><br>
-  <em>Панель функций: по умолчанию Win+Alt+H; действующее сочетание указано в настройках</em>
+  <a href="docs/res/screenshots/avatar-gallery.jpg"><img src="docs/res/screenshots/avatar-gallery.jpg" alt="Выбор аватара VRM и просмотр движений" width="800"></a><br>
+  <em>Выбор аватара VRM и просмотр движений</em>
 </p>
 
-### Настройте помощника под себя
+| Голоса TTS | Движки TTS |
+| :---: | :---: |
+| <a href="docs/res/screenshots/tts-voices.jpg"><img src="docs/res/screenshots/tts-voices.jpg" alt="Голоса TTS" width="420"></a> | <a href="docs/res/screenshots/tts-engines.jpg"><img src="docs/res/screenshots/tts-engines.jpg" alt="Движки TTS" width="420"></a> |
 
 <p align="center">
-  <a href="docs/res/screenshots/avatar-gallery.jpg"><img src="docs/res/screenshots/avatar-gallery.jpg" alt="Галерея аватаров с предпросмотром и управлением движениями" width="800"></a><br>
-  <em>Выбор аватара и предпросмотр движений</em>
-</p>
-
-| Настройки голоса | Голоса TTS |
-| :---: | :---: |
-| <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="Режимы голоса и шумоподавление" width="420"></a> | <a href="docs/res/screenshots/tts-voices.jpg"><img src="docs/res/screenshots/tts-voices.jpg" alt="Локальные и сетевые голоса в настройках" width="420"></a> |
-
-| Движки TTS | Модели ASR |
-| :---: | :---: |
-| <a href="docs/res/screenshots/tts-engines.jpg"><img src="docs/res/screenshots/tts-engines.jpg" alt="Доступные движки синтеза речи" width="420"></a> | <a href="docs/res/screenshots/asr-models.jpg"><img src="docs/res/screenshots/asr-models.jpg" alt="Доступные модели распознавания речи" width="420"></a> |
-
-<p align="center">
-  <a href="docs/res/screenshots/skills.png"><img src="docs/res/screenshots/skills.png" alt="Список встроенных навыков" width="800"></a><br>
-  <em>Встроенные навыки расширяют возможности помощника</em>
+  <a href="docs/res/screenshots/asr-models.jpg"><img src="docs/res/screenshots/asr-models.jpg" alt="Модели ASR" width="800"></a><br>
+  <em>Модели ASR</em>
 </p>
 
 Нажмите на изображение, чтобы открыть его в полном размере.
@@ -77,8 +106,9 @@
 - **Подтверждение действий** — Для каждого вызова инструмента требуется явное разрешение пользователя
 - **Несколько платформ** — macOS (Intel и Apple Silicon), Windows, Linux; мобильный доступ через мессенджеры
 - **Локальное хранение** — История переписки и настройки хранятся на устройстве в SQLite
-- **Голосовой помощник** — Голосовой ввод по глобальной комбинации клавиш, расшифровка встреч, голосовые диалоги, локальное распознавание речи и озвучивание через автономный Piper TTS или настроенные сетевые голоса
-- **Виртуальный аватар** — VRM-персонажи или спрайтовые питомцы на рабочем столе, синхронизация губ при речи и расширяемые наборы движений BVH
+- **Голосовой помощник** — Переключайтесь между режимами чата и задач, используйте голосовой ввод и расшифровку встреч, слушайте ответы через локальный Piper TTS или настроенные сетевые голоса
+- **Темы и хронология** — Просматривайте голосовые записи и заметки по времени, объединяйте связанные материалы в темы со сводками и добавляйте архивные письма
+- **Виртуальный аватар** — Аватар в правом нижнем углу озвучивает ответы и ход задачи; на полноэкранной сцене можно общаться. VRM поддерживает синхронизацию губ и расширяемые движения BVH
 - **Расширение моделей через папки** — Поддерживаемые модели ASR, голоса TTS, VRM-персонажи, движения и питомцы обнаруживаются в своих папках без изменения кода
 
 ## Как это работает

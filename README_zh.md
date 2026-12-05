@@ -29,40 +29,69 @@ Tianlai 的核心是 **Cowork 模式**，它能在本地或沙箱环境中执行
 
 ## 应用预览
 
-### 语音与虚拟形象
+### 语音模式：会话与任务
+
+聊天模式适合持续对话；任务模式可按指令调用工具完成工作，并由用户确认权限。可在语音管理中设置默认模式，也可在通话中切换。
 
 <p align="center">
-  <a href="docs/res/screenshots/stage-conversation.jpg"><img src="docs/res/screenshots/stage-conversation.jpg" alt="全屏舞台上的虚拟人、对话记录与实时字幕" width="900"></a><br>
-  <em>全屏舞台：虚拟人播报、对话记录与实时字幕</em>
+  <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="语音管理中选择聊天模式或任务模式" width="800"></a><br>
+  <em>语音管理中选择聊天模式或任务模式</em>
 </p>
 
-| 桌面虚拟人播报 | 语音输入 | 会议模式 |
+<p align="center">
+  <a href="docs/res/screenshots/voice-task-mode.jpg"><img src="docs/res/screenshots/voice-task-mode.jpg" alt="任务模式：语音输入、任务执行，以及右下角虚拟人的进展播报" width="900"></a><br>
+  <em>任务模式：语音输入、任务执行，以及右下角虚拟人的进展播报</em>
+</p>
+
+| 语音输入 | 会议转写 | 快捷功能面板 |
 | :---: | :---: | :---: |
-| <a href="docs/res/screenshots/avatar-speaking.png"><img src="docs/res/screenshots/avatar-speaking.png" alt="桌面虚拟人显示播报字幕并同步口型" width="240"></a> | <a href="docs/res/screenshots/voice-input.png"><img src="docs/res/screenshots/voice-input.png" alt="语音输入录音状态" width="240"></a> | <a href="docs/res/screenshots/meeting.png"><img src="docs/res/screenshots/meeting.png" alt="会议录音状态" width="240"></a> |
+| <a href="docs/res/screenshots/voice-input.png"><img src="docs/res/screenshots/voice-input.png" alt="语音输入" width="240"></a> | <a href="docs/res/screenshots/meeting.png"><img src="docs/res/screenshots/meeting.png" alt="会议转写" width="240"></a> | <a href="docs/res/screenshots/feature-hub.png"><img src="docs/res/screenshots/feature-hub.png" alt="快捷功能面板" width="240"></a> |
+
+快捷功能面板默认通过 Win+Alt+H 打开，实际生效快捷键请查看设置。
+
+### 事项与时间线
+
+语音记录和便签进入时间线；天籁按主题将相关记录汇总为事项，已归档邮件也可纳入事项。每个事项保留总结及按时间排列的来源片段。飞书等 IM 接入用于远程与助手交互。
 
 <p align="center">
-  <a href="docs/res/screenshots/feature-hub.png"><img src="docs/res/screenshots/feature-hub.png" alt="功能列表：语音输入、会议模式及其他快捷入口" width="620"></a><br>
-  <em>功能列表：默认 Win+Alt+H，实际生效快捷键请查看设置</em>
+  <a href="docs/res/screenshots/matters-board.jpg"><img src="docs/res/screenshots/matters-board.jpg" alt="事项总览：将相关工作汇聚到同一主题" width="900"></a><br>
+  <em>事项总览：将相关工作汇聚到同一主题</em>
 </p>
 
-### 自定义你的助手
+| 事项总结 | 按时间排列的语音与邮件片段 |
+| :---: | :---: |
+| <a href="docs/res/screenshots/matter-summary.jpg"><img src="docs/res/screenshots/matter-summary.jpg" alt="事项总结" width="420"></a> | <a href="docs/res/screenshots/matter-fragments.jpg"><img src="docs/res/screenshots/matter-fragments.jpg" alt="按时间排列的语音与邮件片段" width="420"></a> |
+
+### 虚拟人：桌面播报与全屏舞台
+
+右下角虚拟人可播报回复和任务进展；全屏舞台提供带字幕与对话记录的沉浸式语音交互。
 
 <p align="center">
-  <a href="docs/res/screenshots/avatar-gallery.jpg"><img src="docs/res/screenshots/avatar-gallery.jpg" alt="虚拟形象列表、形象预览与动作控制" width="800"></a><br>
-  <em>选择虚拟形象并预览动作</em>
+  <a href="docs/res/screenshots/avatar-speaking.png"><img src="docs/res/screenshots/avatar-speaking.png" alt="桌面虚拟人播报与字幕" width="240"></a><br>
+  <em>桌面虚拟人播报与字幕</em>
 </p>
 
-| 语音管理 | TTS 音色 |
-| :---: | :---: |
-| <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="语音模式与降噪设置" width="420"></a> | <a href="docs/res/screenshots/tts-voices.jpg"><img src="docs/res/screenshots/tts-voices.jpg" alt="设置中的离线与在线音色" width="420"></a> |
+<p align="center">
+  <a href="docs/res/screenshots/stage-conversation.jpg"><img src="docs/res/screenshots/stage-conversation.jpg" alt="全屏舞台：对话记录与实时字幕" width="900"></a><br>
+  <em>全屏舞台：对话记录与实时字幕</em>
+</p>
 
-| TTS 引擎 | ASR 模型 |
-| :---: | :---: |
-| <a href="docs/res/screenshots/tts-engines.jpg"><img src="docs/res/screenshots/tts-engines.jpg" alt="可选语音合成引擎" width="420"></a> | <a href="docs/res/screenshots/asr-models.jpg"><img src="docs/res/screenshots/asr-models.jpg" alt="可用语音识别模型" width="420"></a> |
+### 扩展 ASR、TTS、VRM 和 BVH
+
+将受支持的语音识别模型、离线音色、虚拟形象和动作分别放入 `userData/asr/`、`userData/tts/`、`userData/vrm/`、`userData/bvh/`，即可被天籁发现，无需重新打包。格式说明见下文。
 
 <p align="center">
-  <a href="docs/res/screenshots/skills.png"><img src="docs/res/screenshots/skills.png" alt="内置技能列表" width="800"></a><br>
-  <em>通过内置技能扩展助手能力</em>
+  <a href="docs/res/screenshots/avatar-gallery.jpg"><img src="docs/res/screenshots/avatar-gallery.jpg" alt="选择 VRM 形象并预览动作" width="800"></a><br>
+  <em>选择 VRM 形象并预览动作</em>
+</p>
+
+| TTS 音色 | TTS 引擎 |
+| :---: | :---: |
+| <a href="docs/res/screenshots/tts-voices.jpg"><img src="docs/res/screenshots/tts-voices.jpg" alt="TTS 音色" width="420"></a> | <a href="docs/res/screenshots/tts-engines.jpg"><img src="docs/res/screenshots/tts-engines.jpg" alt="TTS 引擎" width="420"></a> |
+
+<p align="center">
+  <a href="docs/res/screenshots/asr-models.jpg"><img src="docs/res/screenshots/asr-models.jpg" alt="ASR 模型" width="800"></a><br>
+  <em>ASR 模型</em>
 </p>
 
 点击图片可查看原尺寸。
@@ -79,8 +108,9 @@ Tianlai 的核心是 **Cowork 模式**，它能在本地或沙箱环境中执行
 - **权限门控** — 所有敏感工具调用需用户明确批准后执行
 - **跨平台** — macOS（Intel + Apple Silicon）、Windows、Linux 桌面端，配合 IM 实现移动端覆盖
 - **数据本地化** — SQLite 本地存储，聊天记录和配置不离开你的设备
-- **桌面语音助手** — 全局快捷键语音输入、会议转写、语音对话、本地 ASR 识别，以及离线 Piper TTS 或已配置的在线音色播报
-- **虚拟形象** — 桌面 VRM 虚拟人或精灵图桌宠，播报时同步口型，并可扩展 BVH 动作
+- **桌面语音助手** — 可在聊天模式与任务模式之间切换，支持快捷键语音输入、会议转写、本地 ASR，以及离线 Piper TTS 或已配置的在线音色播报
+- **事项与时间线** — 按时间查看语音记录和便签，将相关内容归纳为带总结的事项，并纳入已归档邮件
+- **虚拟形象** — 右下角虚拟人播报回复与任务进展，也可进入全屏舞台交互；VRM 形象支持口型同步和可扩展的 BVH 动作
 - **按目录扩展模型** — ASR 模型、TTS 音色、VRM 形象、动作和桌宠分别放入对应目录；支持的用户资源无需修改代码即可被发现
 
 ## 工作原理

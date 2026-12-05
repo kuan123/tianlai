@@ -27,40 +27,69 @@ Su función principal, el **modo Cowork**, ejecuta herramientas y comandos y tra
 
 ## Vista previa de la aplicación
 
-### Voz y avatar en acción
+### Modo de voz: conversación y tareas
+
+El modo de chat mantiene la conversación; el modo de tareas ejecuta solicitudes con aprobación de herramientas. Elige el modo inicial en Ajustes de voz y cámbialo durante una llamada.
 
 <p align="center">
-  <a href="docs/res/screenshots/stage-conversation.jpg"><img src="docs/res/screenshots/stage-conversation.jpg" alt="Presentadora virtual con historial de conversación y subtítulos en directo" width="900"></a><br>
-  <em>Escenario de pantalla completa con conversación y subtítulos en directo</em>
+  <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="Elige el modo de chat o de tareas en Ajustes de voz" width="800"></a><br>
+  <em>Elige el modo de chat o de tareas en Ajustes de voz</em>
 </p>
 
-| Avatar de escritorio hablando | Entrada de voz | Modo reunión |
+<p align="center">
+  <a href="docs/res/screenshots/voice-task-mode.jpg"><img src="docs/res/screenshots/voice-task-mode.jpg" alt="Entrada de voz, ejecución y progreso mostrado por el avatar en modo de tareas" width="900"></a><br>
+  <em>Entrada de voz, ejecución y progreso mostrado por el avatar en modo de tareas</em>
+</p>
+
+| Entrada de voz | Transcripción de reuniones | Panel de accesos rápidos |
 | :---: | :---: | :---: |
-| <a href="docs/res/screenshots/avatar-speaking.png"><img src="docs/res/screenshots/avatar-speaking.png" alt="Avatar de escritorio hablando con subtítulos sincronizados" width="240"></a> | <a href="docs/res/screenshots/voice-input.png"><img src="docs/res/screenshots/voice-input.png" alt="Grabación de entrada de voz" width="240"></a> | <a href="docs/res/screenshots/meeting.png"><img src="docs/res/screenshots/meeting.png" alt="Grabación del modo reunión" width="240"></a> |
+| <a href="docs/res/screenshots/voice-input.png"><img src="docs/res/screenshots/voice-input.png" alt="Entrada de voz" width="240"></a> | <a href="docs/res/screenshots/meeting.png"><img src="docs/res/screenshots/meeting.png" alt="Transcripción de reuniones" width="240"></a> | <a href="docs/res/screenshots/feature-hub.png"><img src="docs/res/screenshots/feature-hub.png" alt="Panel de accesos rápidos" width="240"></a> |
+
+El panel se abre con Win+Alt+H de forma predeterminada; consulta el atajo activo en Ajustes.
+
+### Asuntos y cronología
+
+Las grabaciones de voz y las notas aparecen en la cronología. Tianlai agrupa los registros relacionados en asuntos; también se pueden añadir correos archivados. Cada asunto conserva un resumen y sus fuentes por fecha. Feishu y otras plataformas de mensajería permiten usar el asistente a distancia.
 
 <p align="center">
-  <a href="docs/res/screenshots/feature-hub.png"><img src="docs/res/screenshots/feature-hub.png" alt="Panel de funciones con entrada de voz y modo reunión" width="620"></a><br>
-  <em>Panel de funciones: Win+Alt+H de forma predeterminada; consulta el atajo activo en Ajustes</em>
+  <a href="docs/res/screenshots/matters-board.jpg"><img src="docs/res/screenshots/matters-board.jpg" alt="Vista de asuntos que agrupa trabajos relacionados" width="900"></a><br>
+  <em>Vista de asuntos que agrupa trabajos relacionados</em>
 </p>
 
-### Personaliza tu asistente
+| Resumen del asunto | Registros de voz y correo por fecha |
+| :---: | :---: |
+| <a href="docs/res/screenshots/matter-summary.jpg"><img src="docs/res/screenshots/matter-summary.jpg" alt="Resumen del asunto" width="420"></a> | <a href="docs/res/screenshots/matter-fragments.jpg"><img src="docs/res/screenshots/matter-fragments.jpg" alt="Registros de voz y correo por fecha" width="420"></a> |
+
+### Avatar virtual: escritorio y escenario
+
+El avatar de la esquina inferior derecha narra respuestas y avances. El escenario de pantalla completa ofrece conversación por voz con subtítulos e historial.
 
 <p align="center">
-  <a href="docs/res/screenshots/avatar-gallery.jpg"><img src="docs/res/screenshots/avatar-gallery.jpg" alt="Galería de avatares con vista previa y controles de movimiento" width="800"></a><br>
-  <em>Elige un avatar y prueba sus movimientos</em>
+  <a href="docs/res/screenshots/avatar-speaking.png"><img src="docs/res/screenshots/avatar-speaking.png" alt="Avatar de escritorio hablando con subtítulos" width="240"></a><br>
+  <em>Avatar de escritorio hablando con subtítulos</em>
 </p>
 
-| Controles de voz | Voces TTS |
-| :---: | :---: |
-| <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="Modos de voz y reducción de ruido" width="420"></a> | <a href="docs/res/screenshots/tts-voices.jpg"><img src="docs/res/screenshots/tts-voices.jpg" alt="Voces locales y en línea en Ajustes" width="420"></a> |
+<p align="center">
+  <a href="docs/res/screenshots/stage-conversation.jpg"><img src="docs/res/screenshots/stage-conversation.jpg" alt="Escenario de pantalla completa con historial y subtítulos en directo" width="900"></a><br>
+  <em>Escenario de pantalla completa con historial y subtítulos en directo</em>
+</p>
 
-| Motores TTS | Modelos ASR |
-| :---: | :---: |
-| <a href="docs/res/screenshots/tts-engines.jpg"><img src="docs/res/screenshots/tts-engines.jpg" alt="Motores de síntesis de voz disponibles" width="420"></a> | <a href="docs/res/screenshots/asr-models.jpg"><img src="docs/res/screenshots/asr-models.jpg" alt="Modelos de reconocimiento de voz disponibles" width="420"></a> |
+### Amplía ASR, TTS, VRM y BVH
+
+Añade modelos de reconocimiento de voz, voces sin conexión, avatares y movimientos compatibles a `userData/asr/`, `userData/tts/`, `userData/vrm/` y `userData/bvh/`. Tianlai los detecta sin volver a compilar; consulta las guías de formato más abajo.
 
 <p align="center">
-  <a href="docs/res/screenshots/skills.png"><img src="docs/res/screenshots/skills.png" alt="Galería de habilidades integradas" width="800"></a><br>
-  <em>Las habilidades integradas amplían lo que puede hacer el asistente</em>
+  <a href="docs/res/screenshots/avatar-gallery.jpg"><img src="docs/res/screenshots/avatar-gallery.jpg" alt="Elige un avatar VRM y prueba sus movimientos" width="800"></a><br>
+  <em>Elige un avatar VRM y prueba sus movimientos</em>
+</p>
+
+| Voces TTS | Motores TTS |
+| :---: | :---: |
+| <a href="docs/res/screenshots/tts-voices.jpg"><img src="docs/res/screenshots/tts-voices.jpg" alt="Voces TTS" width="420"></a> | <a href="docs/res/screenshots/tts-engines.jpg"><img src="docs/res/screenshots/tts-engines.jpg" alt="Motores TTS" width="420"></a> |
+
+<p align="center">
+  <a href="docs/res/screenshots/asr-models.jpg"><img src="docs/res/screenshots/asr-models.jpg" alt="Modelos ASR" width="800"></a><br>
+  <em>Modelos ASR</em>
 </p>
 
 Haz clic en una imagen para verla a tamaño completo.
@@ -77,8 +106,9 @@ Haz clic en una imagen para verla a tamaño completo.
 - **Aprobación de permisos** — Cada invocación de una herramienta requiere autorización explícita antes de ejecutarse
 - **Multiplataforma** — macOS (Intel y Apple Silicon), Windows, Linux y acceso móvil por mensajería
 - **Datos locales** — Guarda el historial y la configuración en SQLite en tu dispositivo
-- **Asistente de voz** — Entrada de voz con atajo global, transcripción de reuniones, conversaciones habladas, ASR local y respuestas con Piper TTS sin conexión o voces en línea configuradas
-- **Avatar virtual** — Personajes VRM o mascotas de sprites en el escritorio, sincronización labial al hablar y conjuntos ampliables de movimientos BVH
+- **Asistente de voz** — Cambia entre el modo de chat y el de tareas, dicta con un atajo, transcribe reuniones y escucha las respuestas con Piper TTS sin conexión o voces en línea configuradas
+- **Asuntos y cronología** — Consulta grabaciones y notas por fecha, agrupa el material relacionado en asuntos resumidos y añade correos archivados
+- **Avatar virtual** — El avatar de la esquina inferior derecha narra respuestas y avances; el escenario de pantalla completa permite conversar. VRM admite sincronización labial y movimientos BVH ampliables
 - **Extensión de modelos por carpetas** — Añade modelos ASR, voces TTS, personajes VRM, movimientos y mascotas compatibles en sus carpetas; se detectan sin modificar el código
 
 ## Cómo funciona

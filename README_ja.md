@@ -27,40 +27,69 @@
 
 ## アプリのプレビュー
 
-### 音声とアバターの使用例
+### 音声モード：会話とタスク
+
+チャットモードでは会話を続け、タスクモードでは権限を確認しながらツールを使って依頼を実行します。音声設定で既定のモードを選び、通話中にも切り替えられます。
+
+<p align="center">
+  <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="音声設定でチャットモードまたはタスクモードを選択" width="800"></a><br>
+  <em>音声設定でチャットモードまたはタスクモードを選択</em>
+</p>
+
+<p align="center">
+  <a href="docs/res/screenshots/voice-task-mode.jpg"><img src="docs/res/screenshots/voice-task-mode.jpg" alt="タスクモードの音声入力、実行状況、デスクトップアバターの進捗表示" width="900"></a><br>
+  <em>タスクモードの音声入力、実行状況、デスクトップアバターの進捗表示</em>
+</p>
+
+| 音声入力 | 会議の文字起こし | ショートカットパネル |
+| :---: | :---: | :---: |
+| <a href="docs/res/screenshots/voice-input.png"><img src="docs/res/screenshots/voice-input.png" alt="音声入力" width="240"></a> | <a href="docs/res/screenshots/meeting.png"><img src="docs/res/screenshots/meeting.png" alt="会議の文字起こし" width="240"></a> | <a href="docs/res/screenshots/feature-hub.png"><img src="docs/res/screenshots/feature-hub.png" alt="ショートカットパネル" width="240"></a> |
+
+ショートカットパネルの既定は Win+Alt+H です。実際の設定はアプリ内で確認してください。
+
+### 事項とタイムライン
+
+音声記録とメモはタイムラインに表示されます。関連する記録は事項にまとめられ、アーカイブしたメールも追加できます。事項には要約と時系列の元データが残ります。Feishu などの IM からはアシスタントを遠隔操作できます。
+
+<p align="center">
+  <a href="docs/res/screenshots/matters-board.jpg"><img src="docs/res/screenshots/matters-board.jpg" alt="関連する作業をまとめた事項一覧" width="900"></a><br>
+  <em>関連する作業をまとめた事項一覧</em>
+</p>
+
+| 事項の要約 | 時系列の音声・メール記録 |
+| :---: | :---: |
+| <a href="docs/res/screenshots/matter-summary.jpg"><img src="docs/res/screenshots/matter-summary.jpg" alt="事項の要約" width="420"></a> | <a href="docs/res/screenshots/matter-fragments.jpg"><img src="docs/res/screenshots/matter-fragments.jpg" alt="時系列の音声・メール記録" width="420"></a> |
+
+### バーチャルアバター：デスクトップとステージ
+
+画面右下のアバターが応答とタスクの進捗を読み上げます。全画面ステージでは字幕と会話履歴を見ながら音声で対話できます。
+
+<p align="center">
+  <a href="docs/res/screenshots/avatar-speaking.png"><img src="docs/res/screenshots/avatar-speaking.png" alt="デスクトップアバターの読み上げと字幕" width="240"></a><br>
+  <em>デスクトップアバターの読み上げと字幕</em>
+</p>
 
 <p align="center">
   <a href="docs/res/screenshots/stage-conversation.jpg"><img src="docs/res/screenshots/stage-conversation.jpg" alt="会話履歴とリアルタイム字幕を表示する全画面ステージ" width="900"></a><br>
-  <em>バーチャルプレゼンター、会話履歴、リアルタイム字幕</em>
+  <em>会話履歴とリアルタイム字幕を表示する全画面ステージ</em>
 </p>
 
-| デスクトップアバターの読み上げ | 音声入力 | 会議モード |
-| :---: | :---: | :---: |
-| <a href="docs/res/screenshots/avatar-speaking.png"><img src="docs/res/screenshots/avatar-speaking.png" alt="字幕と口の動きが同期するデスクトップアバター" width="240"></a> | <a href="docs/res/screenshots/voice-input.png"><img src="docs/res/screenshots/voice-input.png" alt="音声入力の録音中画面" width="240"></a> | <a href="docs/res/screenshots/meeting.png"><img src="docs/res/screenshots/meeting.png" alt="会議モードの録音中画面" width="240"></a> |
+### ASR・TTS・VRM・BVH を拡張
+
+対応する音声認識モデル、オフライン音声、アバター、モーションを `userData/asr/`、`userData/tts/`、`userData/vrm/`、`userData/bvh/` に追加すると、再ビルドせずに利用できます。形式は以下のガイドを参照してください。
 
 <p align="center">
-  <a href="docs/res/screenshots/feature-hub.png"><img src="docs/res/screenshots/feature-hub.png" alt="音声入力や会議モードなどの機能一覧" width="620"></a><br>
-  <em>機能一覧：既定は Win+Alt+H。実際のショートカットは設定で確認</em>
+  <a href="docs/res/screenshots/avatar-gallery.jpg"><img src="docs/res/screenshots/avatar-gallery.jpg" alt="VRM アバターの選択とモーションのプレビュー" width="800"></a><br>
+  <em>VRM アバターの選択とモーションのプレビュー</em>
 </p>
 
-### アシスタントのカスタマイズ
-
-<p align="center">
-  <a href="docs/res/screenshots/avatar-gallery.jpg"><img src="docs/res/screenshots/avatar-gallery.jpg" alt="アバター一覧、プレビュー、モーション操作" width="800"></a><br>
-  <em>アバターを選んでモーションをプレビュー</em>
-</p>
-
-| 音声設定 | TTS の音声 |
+| TTS 音声 | TTS エンジン |
 | :---: | :---: |
-| <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="音声モードとノイズ低減の設定" width="420"></a> | <a href="docs/res/screenshots/tts-voices.jpg"><img src="docs/res/screenshots/tts-voices.jpg" alt="オフラインとオンラインの音声一覧" width="420"></a> |
-
-| TTS エンジン | ASR モデル |
-| :---: | :---: |
-| <a href="docs/res/screenshots/tts-engines.jpg"><img src="docs/res/screenshots/tts-engines.jpg" alt="選択可能な音声合成エンジン" width="420"></a> | <a href="docs/res/screenshots/asr-models.jpg"><img src="docs/res/screenshots/asr-models.jpg" alt="利用可能な音声認識モデル" width="420"></a> |
+| <a href="docs/res/screenshots/tts-voices.jpg"><img src="docs/res/screenshots/tts-voices.jpg" alt="TTS 音声" width="420"></a> | <a href="docs/res/screenshots/tts-engines.jpg"><img src="docs/res/screenshots/tts-engines.jpg" alt="TTS エンジン" width="420"></a> |
 
 <p align="center">
-  <a href="docs/res/screenshots/skills.png"><img src="docs/res/screenshots/skills.png" alt="組み込みスキルの一覧" width="800"></a><br>
-  <em>組み込みスキルで機能を拡張</em>
+  <a href="docs/res/screenshots/asr-models.jpg"><img src="docs/res/screenshots/asr-models.jpg" alt="ASR モデル" width="800"></a><br>
+  <em>ASR モデル</em>
 </p>
 
 画像をクリックすると元のサイズで表示できます。
@@ -77,8 +106,9 @@
 - **権限確認** — ツールの呼び出しは実行前に利用者の明示的な承認が必要
 - **クロスプラットフォーム** — macOS（Intel / Apple Silicon）、Windows、Linux、IM 経由のモバイル操作
 - **ローカルデータ** — チャット履歴と設定を端末上の SQLite に保存
-- **音声アシスタント** — グローバルショートカットによる音声入力、会議の文字起こし、音声会話、ローカル ASR、オフライン Piper TTS または設定済みオンライン音声による読み上げ
-- **バーチャルアバター** — デスクトップ上の VRM キャラクターやスプライトペット。発話時のリップシンクと追加可能な BVH モーションに対応
+- **音声アシスタント** — チャットモードとタスクモードを切り替え、ショートカットで音声入力や会議の文字起こしを行い、オフライン Piper TTS または設定済みオンライン音声で応答を読み上げ
+- **事項とタイムライン** — 音声記録とメモを時系列で確認し、関連情報を要約付きの事項にまとめ、アーカイブしたメールも追加
+- **バーチャルアバター** — 画面右下で応答と進捗を読み上げ、全画面ステージでも対話。VRM キャラクターのリップシンクと追加可能な BVH モーションに対応
 - **フォルダー単位のモデル拡張** — 対応する ASR モデル、TTS 音声、VRM キャラクター、モーション、ペットを所定のフォルダーに追加でき、アプリのコード変更なしで検出
 
 ## 動作の仕組み
