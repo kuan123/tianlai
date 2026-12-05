@@ -2,7 +2,8 @@
 //
 // PATH 探测 + 登录 shell 回退：GUI 启动的 Electron 不继承用户 PATH，fnm/nvm/volta
 // 装的 claude/codex 探测不到时，fork `$SHELL -ilc 'which <bin>'` 从 rc 文件解析。
-// 对照 multica config.go:867 resolveAgentsViaLoginShell。结果 30 分钟缓存。
+// Windows 额外使用 cowork 环境中补全的注册表 PATH。成功结果缓存 30 分钟，
+// 未找到的结果短暂缓存，以便运行中的应用识别新安装的 CLI。
 // 支持环境变量覆盖（TIANLAI_CLAUDE_PATH / TIANLAI_CODEX_PATH）。
 //
 // 全部探测走 probeCommandAsync（execFile）：不阻塞 Electron 主进程事件循环
@@ -16,14 +17,16 @@ import * as nodePath from 'path';
 
 import { probeCommandAsync } from '../asyncProbe';
 import { coworkLog } from '../coworkLogger';
+import { getEnhancedEnv } from '../coworkUtil';
 
 const CACHE_TTL_MS = 30 * 60 * 1000;
+const MISS_CACHE_TTL_MS = 10 * 1000;
 
 // CLI 状态（path + version）缓存：探测 + --version 都有子进程成本，缓存 5min。
 const STATUS_CACHE_TTL_MS = 5 * 60 * 1000;
 const VERSION_PROBE_TIMEOUT_MS = 3000;
 
-const cache = new Map<string, { promise: Promise<string | null>; at: number }>();
+const cache = new Map<string, { promise: Promise<string | null>; at: number; found?: boolean }>();
 const statusCache = new Map<string, { promise: Promise<string | null>; at: number }>();
 
 async function probeVersion(binPath: string): Promise<string | null> {
@@ -171,8 +174,9 @@ function pickWindowsLine(lines: string[], binName: string): string | null {
 }
 
 export function resolveCliPath(binName: string, envOverride?: string): Promise<string | null> {
-  const cached = cache.get(binName);
-  if (cached && Date.now() - cached.at < CACHE_TTL_MS) {
+  const cacheKey = `${binName}:${envOverride ?? ''}:${envOverride ? process.env[envOverride] ?? '' : ''}`;
+  const cached = cache.get(cacheKey);
+  if (cached && Date.now() - cached.at < (cached.found === false ? MISS_CACHE_TTL_MS : CACHE_TTL_MS)) {
     return cached.promise;
   }
 
@@ -180,7 +184,9 @@ export function resolveCliPath(binName: string, envOverride?: string): Promise<s
     coworkLog('WARN', 'cliPath', `probe for ${binName} failed: ${error instanceof Error ? error.message : String(error)}`);
     return null;
   });
-  cache.set(binName, { promise, at: Date.now() });
+  const entry = { promise, at: Date.now(), found: undefined as boolean | undefined };
+  cache.set(cacheKey, entry);
+  void promise.then((path) => { entry.found = Boolean(path); });
   return promise;
 }
 
@@ -206,7 +212,18 @@ async function doResolveCliPath(binName: string, envOverride?: string): Promise<
     resolved = process.platform === 'win32' ? pickWindowsLine(lines, binName) : lines[0] ?? null;
   }
 
-  // 3. 登录 shell 回退（Windows 无 $SHELL，跳过）
+  // 3. Windows GUI 进程可能继承了过期的 PATH。cowork 环境会补入注册表中的
+  // 当前 PATH（包括 nvm 的 .nodejs 目录），用同一环境重试一次。
+  if (!resolved && process.platform === 'win32') {
+    const env = await getEnhancedEnv('local');
+    const retry = await probeCommandAsync(whichCmd, [binName], { timeout: 5000, env });
+    if (retry.status === 0 && retry.stdout) {
+      const lines = retry.stdout.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+      resolved = pickWindowsLine(lines, binName);
+    }
+  }
+
+  // 4. 登录 shell 回退（Windows 无 $SHELL，跳过）
   if (!resolved) {
     const shell = process.env.SHELL || '';
     if (shell && process.platform !== 'win32') {
