@@ -27,9 +27,11 @@ Su función principal, el **modo Cowork**, ejecuta herramientas y comandos y tra
 
 ## Vista previa de la aplicación
 
+### Voz y avatar en acción
+
 <p align="center">
-  <a href="docs/res/screenshots/stage.png"><img src="docs/res/screenshots/stage.png" alt="Presentadora virtual en el escenario de pantalla completa" width="900"></a><br>
-  <em>Escenario de pantalla completa con presentadora virtual</em>
+  <a href="docs/res/screenshots/stage-conversation.jpg"><img src="docs/res/screenshots/stage-conversation.jpg" alt="Presentadora virtual con historial de conversación y subtítulos en directo" width="900"></a><br>
+  <em>Escenario de pantalla completa con conversación y subtítulos en directo</em>
 </p>
 
 | Avatar de escritorio hablando | Entrada de voz | Modo reunión |
@@ -41,14 +43,25 @@ Su función principal, el **modo Cowork**, ejecuta herramientas y comandos y tra
   <em>Panel de funciones: Win+Alt+H de forma predeterminada; consulta el atajo activo en Ajustes</em>
 </p>
 
+### Personaliza tu asistente
+
 <p align="center">
-  <a href="docs/res/screenshots/avatar.png"><img src="docs/res/screenshots/avatar.png" alt="Vista previa del avatar virtual" width="800"></a><br>
-  <em>Avatares virtuales y controles de movimiento</em>
+  <a href="docs/res/screenshots/avatar-gallery.jpg"><img src="docs/res/screenshots/avatar-gallery.jpg" alt="Galería de avatares con vista previa y controles de movimiento" width="800"></a><br>
+  <em>Elige un avatar y prueba sus movimientos</em>
 </p>
 
-| Controles de voz | Habilidades integradas |
+| Controles de voz | Voces TTS |
 | :---: | :---: |
-| <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="Modos de voz y reducción de ruido" width="420"></a> | <a href="docs/res/screenshots/skills.png"><img src="docs/res/screenshots/skills.png" alt="Galería de habilidades integradas" width="420"></a> |
+| <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="Modos de voz y reducción de ruido" width="420"></a> | <a href="docs/res/screenshots/tts-voices.jpg"><img src="docs/res/screenshots/tts-voices.jpg" alt="Voces locales y en línea en Ajustes" width="420"></a> |
+
+| Motores TTS | Modelos ASR |
+| :---: | :---: |
+| <a href="docs/res/screenshots/tts-engines.jpg"><img src="docs/res/screenshots/tts-engines.jpg" alt="Motores de síntesis de voz disponibles" width="420"></a> | <a href="docs/res/screenshots/asr-models.jpg"><img src="docs/res/screenshots/asr-models.jpg" alt="Modelos de reconocimiento de voz disponibles" width="420"></a> |
+
+<p align="center">
+  <a href="docs/res/screenshots/skills.png"><img src="docs/res/screenshots/skills.png" alt="Galería de habilidades integradas" width="800"></a><br>
+  <em>Las habilidades integradas amplían lo que puede hacer el asistente</em>
+</p>
 
 Haz clic en una imagen para verla a tamaño completo.
 

@@ -27,9 +27,11 @@
 
 ## 앱 미리보기
 
+### 음성과 아바타 사용 모습
+
 <p align="center">
-  <a href="docs/res/screenshots/stage.png"><img src="docs/res/screenshots/stage.png" alt="전체 화면 무대의 가상 진행자" width="900"></a><br>
-  <em>가상 진행자가 등장하는 전체 화면 무대</em>
+  <a href="docs/res/screenshots/stage-conversation.jpg"><img src="docs/res/screenshots/stage-conversation.jpg" alt="대화 기록과 실시간 자막이 표시되는 전체 화면 무대" width="900"></a><br>
+  <em>가상 진행자, 대화 기록, 실시간 자막</em>
 </p>
 
 | 데스크톱 아바타 음성 안내 | 음성 입력 | 회의 모드 |
@@ -41,14 +43,25 @@
   <em>기능 목록: 기본 단축키는 Win+Alt+H이며 실제 단축키는 설정에서 확인</em>
 </p>
 
+### 나만의 도우미 설정
+
 <p align="center">
-  <a href="docs/res/screenshots/avatar.png"><img src="docs/res/screenshots/avatar.png" alt="가상 아바타 미리보기" width="800"></a><br>
-  <em>가상 아바타와 동작 제어</em>
+  <a href="docs/res/screenshots/avatar-gallery.jpg"><img src="docs/res/screenshots/avatar-gallery.jpg" alt="아바타 목록과 미리보기 및 동작 제어" width="800"></a><br>
+  <em>아바타를 선택하고 동작을 미리보기</em>
 </p>
 
-| 음성 설정 | 내장 스킬 |
+| 음성 설정 | TTS 음색 |
 | :---: | :---: |
-| <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="음성 모드와 소음 감소 설정" width="420"></a> | <a href="docs/res/screenshots/skills.png"><img src="docs/res/screenshots/skills.png" alt="내장 스킬 목록" width="420"></a> |
+| <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="음성 모드와 소음 감소 설정" width="420"></a> | <a href="docs/res/screenshots/tts-voices.jpg"><img src="docs/res/screenshots/tts-voices.jpg" alt="오프라인 및 온라인 음색 목록" width="420"></a> |
+
+| TTS 엔진 | ASR 모델 |
+| :---: | :---: |
+| <a href="docs/res/screenshots/tts-engines.jpg"><img src="docs/res/screenshots/tts-engines.jpg" alt="선택 가능한 음성 합성 엔진" width="420"></a> | <a href="docs/res/screenshots/asr-models.jpg"><img src="docs/res/screenshots/asr-models.jpg" alt="사용 가능한 음성 인식 모델" width="420"></a> |
+
+<p align="center">
+  <a href="docs/res/screenshots/skills.png"><img src="docs/res/screenshots/skills.png" alt="내장 스킬 목록" width="800"></a><br>
+  <em>내장 스킬로 도우미 기능 확장</em>
+</p>
 
 이미지를 클릭하면 원본 크기로 볼 수 있습니다.
 

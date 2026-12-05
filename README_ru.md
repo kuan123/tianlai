@@ -27,9 +27,11 @@
 
 ## Как выглядит приложение
 
+### Голос и аватар в действии
+
 <p align="center">
-  <a href="docs/res/screenshots/stage.png"><img src="docs/res/screenshots/stage.png" alt="Виртуальная ведущая на полноэкранной сцене" width="900"></a><br>
-  <em>Полноэкранная сцена с виртуальной ведущей</em>
+  <a href="docs/res/screenshots/stage-conversation.jpg"><img src="docs/res/screenshots/stage-conversation.jpg" alt="Виртуальная ведущая, история диалога и субтитры на полноэкранной сцене" width="900"></a><br>
+  <em>Полноэкранная сцена с историей диалога и субтитрами</em>
 </p>
 
 | Озвучивание настольным аватаром | Голосовой ввод | Режим встречи |
@@ -41,14 +43,25 @@
   <em>Панель функций: по умолчанию Win+Alt+H; действующее сочетание указано в настройках</em>
 </p>
 
+### Настройте помощника под себя
+
 <p align="center">
-  <a href="docs/res/screenshots/avatar.png"><img src="docs/res/screenshots/avatar.png" alt="Предпросмотр виртуального аватара" width="800"></a><br>
-  <em>Виртуальные аватары и управление движениями</em>
+  <a href="docs/res/screenshots/avatar-gallery.jpg"><img src="docs/res/screenshots/avatar-gallery.jpg" alt="Галерея аватаров с предпросмотром и управлением движениями" width="800"></a><br>
+  <em>Выбор аватара и предпросмотр движений</em>
 </p>
 
-| Настройки голоса | Встроенные навыки |
+| Настройки голоса | Голоса TTS |
 | :---: | :---: |
-| <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="Режимы голоса и шумоподавление" width="420"></a> | <a href="docs/res/screenshots/skills.png"><img src="docs/res/screenshots/skills.png" alt="Список встроенных навыков" width="420"></a> |
+| <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="Режимы голоса и шумоподавление" width="420"></a> | <a href="docs/res/screenshots/tts-voices.jpg"><img src="docs/res/screenshots/tts-voices.jpg" alt="Локальные и сетевые голоса в настройках" width="420"></a> |
+
+| Движки TTS | Модели ASR |
+| :---: | :---: |
+| <a href="docs/res/screenshots/tts-engines.jpg"><img src="docs/res/screenshots/tts-engines.jpg" alt="Доступные движки синтеза речи" width="420"></a> | <a href="docs/res/screenshots/asr-models.jpg"><img src="docs/res/screenshots/asr-models.jpg" alt="Доступные модели распознавания речи" width="420"></a> |
+
+<p align="center">
+  <a href="docs/res/screenshots/skills.png"><img src="docs/res/screenshots/skills.png" alt="Список встроенных навыков" width="800"></a><br>
+  <em>Встроенные навыки расширяют возможности помощника</em>
+</p>
 
 Нажмите на изображение, чтобы открыть его в полном размере.
 

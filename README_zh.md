@@ -29,9 +29,11 @@ Tianlai 的核心是 **Cowork 模式**，它能在本地或沙箱环境中执行
 
 ## 应用预览
 
+### 语音与虚拟形象
+
 <p align="center">
-  <a href="docs/res/screenshots/stage.png"><img src="docs/res/screenshots/stage.png" alt="全屏舞台上的虚拟主持人" width="900"></a><br>
-  <em>全屏舞台与虚拟主持人</em>
+  <a href="docs/res/screenshots/stage-conversation.jpg"><img src="docs/res/screenshots/stage-conversation.jpg" alt="全屏舞台上的虚拟人、对话记录与实时字幕" width="900"></a><br>
+  <em>全屏舞台：虚拟人播报、对话记录与实时字幕</em>
 </p>
 
 | 桌面虚拟人播报 | 语音输入 | 会议模式 |
@@ -43,14 +45,25 @@ Tianlai 的核心是 **Cowork 模式**，它能在本地或沙箱环境中执行
   <em>功能列表：默认 Win+Alt+H，实际生效快捷键请查看设置</em>
 </p>
 
+### 自定义你的助手
+
 <p align="center">
-  <a href="docs/res/screenshots/avatar.png"><img src="docs/res/screenshots/avatar.png" alt="虚拟形象预览" width="800"></a><br>
-  <em>虚拟形象与动作控制</em>
+  <a href="docs/res/screenshots/avatar-gallery.jpg"><img src="docs/res/screenshots/avatar-gallery.jpg" alt="虚拟形象列表、形象预览与动作控制" width="800"></a><br>
+  <em>选择虚拟形象并预览动作</em>
 </p>
 
-| 语音管理 | 内置技能 |
+| 语音管理 | TTS 音色 |
 | :---: | :---: |
-| <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="语音模式与降噪设置" width="420"></a> | <a href="docs/res/screenshots/skills.png"><img src="docs/res/screenshots/skills.png" alt="内置技能列表" width="420"></a> |
+| <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="语音模式与降噪设置" width="420"></a> | <a href="docs/res/screenshots/tts-voices.jpg"><img src="docs/res/screenshots/tts-voices.jpg" alt="设置中的离线与在线音色" width="420"></a> |
+
+| TTS 引擎 | ASR 模型 |
+| :---: | :---: |
+| <a href="docs/res/screenshots/tts-engines.jpg"><img src="docs/res/screenshots/tts-engines.jpg" alt="可选语音合成引擎" width="420"></a> | <a href="docs/res/screenshots/asr-models.jpg"><img src="docs/res/screenshots/asr-models.jpg" alt="可用语音识别模型" width="420"></a> |
+
+<p align="center">
+  <a href="docs/res/screenshots/skills.png"><img src="docs/res/screenshots/skills.png" alt="内置技能列表" width="800"></a><br>
+  <em>通过内置技能扩展助手能力</em>
+</p>
 
 点击图片可查看原尺寸。
 

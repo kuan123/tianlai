@@ -29,9 +29,11 @@ At its core is **Cowork mode** — it executes tools, manipulates files, and run
 
 ## App Preview
 
+### Voice and avatar in action
+
 <p align="center">
-  <a href="docs/res/screenshots/stage.png"><img src="docs/res/screenshots/stage.png" alt="Full-screen virtual presenter on the stage" width="900"></a><br>
-  <em>Full-screen stage with a virtual presenter</em>
+  <a href="docs/res/screenshots/stage-conversation.jpg"><img src="docs/res/screenshots/stage-conversation.jpg" alt="Virtual presenter speaking on the full-screen stage with live captions and conversation history" width="900"></a><br>
+  <em>Full-screen stage with a virtual presenter, conversation history, and live captions</em>
 </p>
 
 | Desktop avatar speaking | Voice input | Meeting mode |
@@ -43,14 +45,25 @@ At its core is **Cowork mode** — it executes tools, manipulates files, and run
   <em>Feature hub — Win+Alt+H by default; check Settings for the active shortcut</em>
 </p>
 
+### Make it your own
+
 <p align="center">
-  <a href="docs/res/screenshots/avatar.png"><img src="docs/res/screenshots/avatar.png" alt="Virtual avatar preview" width="800"></a><br>
-  <em>Virtual avatars with motion controls</em>
+  <a href="docs/res/screenshots/avatar-gallery.jpg"><img src="docs/res/screenshots/avatar-gallery.jpg" alt="Virtual avatar gallery with character preview and motion controls" width="800"></a><br>
+  <em>Choose a virtual avatar and preview its motions</em>
 </p>
 
-| Voice controls | Built-in skills |
+| Voice controls | TTS voices |
 | :---: | :---: |
-| <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="Voice mode and noise reduction settings" width="420"></a> | <a href="docs/res/screenshots/skills.png"><img src="docs/res/screenshots/skills.png" alt="Built-in skills gallery" width="420"></a> |
+| <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="Voice mode and noise reduction settings" width="420"></a> | <a href="docs/res/screenshots/tts-voices.jpg"><img src="docs/res/screenshots/tts-voices.jpg" alt="Offline and online voice choices in Settings" width="420"></a> |
+
+| TTS engines | ASR models |
+| :---: | :---: |
+| <a href="docs/res/screenshots/tts-engines.jpg"><img src="docs/res/screenshots/tts-engines.jpg" alt="Selectable speech synthesis engines" width="420"></a> | <a href="docs/res/screenshots/asr-models.jpg"><img src="docs/res/screenshots/asr-models.jpg" alt="Available speech recognition models" width="420"></a> |
+
+<p align="center">
+  <a href="docs/res/screenshots/skills.png"><img src="docs/res/screenshots/skills.png" alt="Built-in skills gallery" width="800"></a><br>
+  <em>Built-in skills extend what the assistant can do</em>
+</p>
 
 Click an image to view it at full size.
 

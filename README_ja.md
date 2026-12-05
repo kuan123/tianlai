@@ -27,9 +27,11 @@
 
 ## アプリのプレビュー
 
+### 音声とアバターの使用例
+
 <p align="center">
-  <a href="docs/res/screenshots/stage.png"><img src="docs/res/screenshots/stage.png" alt="全画面ステージのバーチャルプレゼンター" width="900"></a><br>
-  <em>バーチャルプレゼンターを表示する全画面ステージ</em>
+  <a href="docs/res/screenshots/stage-conversation.jpg"><img src="docs/res/screenshots/stage-conversation.jpg" alt="会話履歴とリアルタイム字幕を表示する全画面ステージ" width="900"></a><br>
+  <em>バーチャルプレゼンター、会話履歴、リアルタイム字幕</em>
 </p>
 
 | デスクトップアバターの読み上げ | 音声入力 | 会議モード |
@@ -41,14 +43,25 @@
   <em>機能一覧：既定は Win+Alt+H。実際のショートカットは設定で確認</em>
 </p>
 
+### アシスタントのカスタマイズ
+
 <p align="center">
-  <a href="docs/res/screenshots/avatar.png"><img src="docs/res/screenshots/avatar.png" alt="バーチャルアバターのプレビュー" width="800"></a><br>
-  <em>バーチャルアバターとモーション操作</em>
+  <a href="docs/res/screenshots/avatar-gallery.jpg"><img src="docs/res/screenshots/avatar-gallery.jpg" alt="アバター一覧、プレビュー、モーション操作" width="800"></a><br>
+  <em>アバターを選んでモーションをプレビュー</em>
 </p>
 
-| 音声設定 | 組み込みスキル |
+| 音声設定 | TTS の音声 |
 | :---: | :---: |
-| <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="音声モードとノイズ低減の設定" width="420"></a> | <a href="docs/res/screenshots/skills.png"><img src="docs/res/screenshots/skills.png" alt="組み込みスキルの一覧" width="420"></a> |
+| <a href="docs/res/screenshots/voice.png"><img src="docs/res/screenshots/voice.png" alt="音声モードとノイズ低減の設定" width="420"></a> | <a href="docs/res/screenshots/tts-voices.jpg"><img src="docs/res/screenshots/tts-voices.jpg" alt="オフラインとオンラインの音声一覧" width="420"></a> |
+
+| TTS エンジン | ASR モデル |
+| :---: | :---: |
+| <a href="docs/res/screenshots/tts-engines.jpg"><img src="docs/res/screenshots/tts-engines.jpg" alt="選択可能な音声合成エンジン" width="420"></a> | <a href="docs/res/screenshots/asr-models.jpg"><img src="docs/res/screenshots/asr-models.jpg" alt="利用可能な音声認識モデル" width="420"></a> |
+
+<p align="center">
+  <a href="docs/res/screenshots/skills.png"><img src="docs/res/screenshots/skills.png" alt="組み込みスキルの一覧" width="800"></a><br>
+  <em>組み込みスキルで機能を拡張</em>
+</p>
 
 画像をクリックすると元のサイズで表示できます。
 
