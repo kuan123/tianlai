@@ -30,6 +30,20 @@ Tianlai 的核心是 **Cowork 模式**，它能在本地或沙箱环境中执行
 ## 应用预览
 
 <p align="center">
+  <a href="docs/res/screenshots/stage.png"><img src="docs/res/screenshots/stage.png" alt="全屏舞台上的虚拟主持人" width="900"></a><br>
+  <em>全屏舞台与虚拟主持人</em>
+</p>
+
+| 桌面虚拟人播报 | 语音输入 | 会议模式 |
+| :---: | :---: | :---: |
+| <a href="docs/res/screenshots/avatar-speaking.png"><img src="docs/res/screenshots/avatar-speaking.png" alt="桌面虚拟人显示播报字幕并同步口型" width="240"></a> | <a href="docs/res/screenshots/voice-input.png"><img src="docs/res/screenshots/voice-input.png" alt="语音输入录音状态" width="240"></a> | <a href="docs/res/screenshots/meeting.png"><img src="docs/res/screenshots/meeting.png" alt="会议录音状态" width="240"></a> |
+
+<p align="center">
+  <a href="docs/res/screenshots/feature-hub.png"><img src="docs/res/screenshots/feature-hub.png" alt="功能列表：语音输入、会议模式及其他快捷入口" width="620"></a><br>
+  <em>功能列表：默认 Win+Alt+H，实际生效快捷键请查看设置</em>
+</p>
+
+<p align="center">
   <a href="docs/res/screenshots/avatar.png"><img src="docs/res/screenshots/avatar.png" alt="虚拟形象预览" width="800"></a><br>
   <em>虚拟形象与动作控制</em>
 </p>

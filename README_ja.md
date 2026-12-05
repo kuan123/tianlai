@@ -28,6 +28,20 @@
 ## アプリのプレビュー
 
 <p align="center">
+  <a href="docs/res/screenshots/stage.png"><img src="docs/res/screenshots/stage.png" alt="全画面ステージのバーチャルプレゼンター" width="900"></a><br>
+  <em>バーチャルプレゼンターを表示する全画面ステージ</em>
+</p>
+
+| デスクトップアバターの読み上げ | 音声入力 | 会議モード |
+| :---: | :---: | :---: |
+| <a href="docs/res/screenshots/avatar-speaking.png"><img src="docs/res/screenshots/avatar-speaking.png" alt="字幕と口の動きが同期するデスクトップアバター" width="240"></a> | <a href="docs/res/screenshots/voice-input.png"><img src="docs/res/screenshots/voice-input.png" alt="音声入力の録音中画面" width="240"></a> | <a href="docs/res/screenshots/meeting.png"><img src="docs/res/screenshots/meeting.png" alt="会議モードの録音中画面" width="240"></a> |
+
+<p align="center">
+  <a href="docs/res/screenshots/feature-hub.png"><img src="docs/res/screenshots/feature-hub.png" alt="音声入力や会議モードなどの機能一覧" width="620"></a><br>
+  <em>機能一覧：既定は Win+Alt+H。実際のショートカットは設定で確認</em>
+</p>
+
+<p align="center">
   <a href="docs/res/screenshots/avatar.png"><img src="docs/res/screenshots/avatar.png" alt="バーチャルアバターのプレビュー" width="800"></a><br>
   <em>バーチャルアバターとモーション操作</em>
 </p>

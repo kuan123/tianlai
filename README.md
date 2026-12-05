@@ -30,6 +30,20 @@ At its core is **Cowork mode** — it executes tools, manipulates files, and run
 ## App Preview
 
 <p align="center">
+  <a href="docs/res/screenshots/stage.png"><img src="docs/res/screenshots/stage.png" alt="Full-screen virtual presenter on the stage" width="900"></a><br>
+  <em>Full-screen stage with a virtual presenter</em>
+</p>
+
+| Desktop avatar speaking | Voice input | Meeting mode |
+| :---: | :---: | :---: |
+| <a href="docs/res/screenshots/avatar-speaking.png"><img src="docs/res/screenshots/avatar-speaking.png" alt="Desktop avatar speaking with synchronized captions" width="240"></a> | <a href="docs/res/screenshots/voice-input.png"><img src="docs/res/screenshots/voice-input.png" alt="Voice input recording state" width="240"></a> | <a href="docs/res/screenshots/meeting.png"><img src="docs/res/screenshots/meeting.png" alt="Meeting recording state" width="240"></a> |
+
+<p align="center">
+  <a href="docs/res/screenshots/feature-hub.png"><img src="docs/res/screenshots/feature-hub.png" alt="Feature hub with voice input, meeting mode and other shortcuts" width="620"></a><br>
+  <em>Feature hub — Win+Alt+H by default; check Settings for the active shortcut</em>
+</p>
+
+<p align="center">
   <a href="docs/res/screenshots/avatar.png"><img src="docs/res/screenshots/avatar.png" alt="Virtual avatar preview" width="800"></a><br>
   <em>Virtual avatars with motion controls</em>
 </p>

@@ -28,6 +28,20 @@
 ## Как выглядит приложение
 
 <p align="center">
+  <a href="docs/res/screenshots/stage.png"><img src="docs/res/screenshots/stage.png" alt="Виртуальная ведущая на полноэкранной сцене" width="900"></a><br>
+  <em>Полноэкранная сцена с виртуальной ведущей</em>
+</p>
+
+| Озвучивание настольным аватаром | Голосовой ввод | Режим встречи |
+| :---: | :---: | :---: |
+| <a href="docs/res/screenshots/avatar-speaking.png"><img src="docs/res/screenshots/avatar-speaking.png" alt="Настольный аватар говорит с синхронными субтитрами" width="240"></a> | <a href="docs/res/screenshots/voice-input.png"><img src="docs/res/screenshots/voice-input.png" alt="Запись голосового ввода" width="240"></a> | <a href="docs/res/screenshots/meeting.png"><img src="docs/res/screenshots/meeting.png" alt="Запись встречи" width="240"></a> |
+
+<p align="center">
+  <a href="docs/res/screenshots/feature-hub.png"><img src="docs/res/screenshots/feature-hub.png" alt="Панель функций с голосовым вводом и режимом встречи" width="620"></a><br>
+  <em>Панель функций: по умолчанию Win+Alt+H; действующее сочетание указано в настройках</em>
+</p>
+
+<p align="center">
   <a href="docs/res/screenshots/avatar.png"><img src="docs/res/screenshots/avatar.png" alt="Предпросмотр виртуального аватара" width="800"></a><br>
   <em>Виртуальные аватары и управление движениями</em>
 </p>

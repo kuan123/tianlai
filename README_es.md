@@ -28,6 +28,20 @@ Su función principal, el **modo Cowork**, ejecuta herramientas y comandos y tra
 ## Vista previa de la aplicación
 
 <p align="center">
+  <a href="docs/res/screenshots/stage.png"><img src="docs/res/screenshots/stage.png" alt="Presentadora virtual en el escenario de pantalla completa" width="900"></a><br>
+  <em>Escenario de pantalla completa con presentadora virtual</em>
+</p>
+
+| Avatar de escritorio hablando | Entrada de voz | Modo reunión |
+| :---: | :---: | :---: |
+| <a href="docs/res/screenshots/avatar-speaking.png"><img src="docs/res/screenshots/avatar-speaking.png" alt="Avatar de escritorio hablando con subtítulos sincronizados" width="240"></a> | <a href="docs/res/screenshots/voice-input.png"><img src="docs/res/screenshots/voice-input.png" alt="Grabación de entrada de voz" width="240"></a> | <a href="docs/res/screenshots/meeting.png"><img src="docs/res/screenshots/meeting.png" alt="Grabación del modo reunión" width="240"></a> |
+
+<p align="center">
+  <a href="docs/res/screenshots/feature-hub.png"><img src="docs/res/screenshots/feature-hub.png" alt="Panel de funciones con entrada de voz y modo reunión" width="620"></a><br>
+  <em>Panel de funciones: Win+Alt+H de forma predeterminada; consulta el atajo activo en Ajustes</em>
+</p>
+
+<p align="center">
   <a href="docs/res/screenshots/avatar.png"><img src="docs/res/screenshots/avatar.png" alt="Vista previa del avatar virtual" width="800"></a><br>
   <em>Avatares virtuales y controles de movimiento</em>
 </p>

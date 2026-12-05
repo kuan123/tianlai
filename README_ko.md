@@ -28,6 +28,20 @@
 ## 앱 미리보기
 
 <p align="center">
+  <a href="docs/res/screenshots/stage.png"><img src="docs/res/screenshots/stage.png" alt="전체 화면 무대의 가상 진행자" width="900"></a><br>
+  <em>가상 진행자가 등장하는 전체 화면 무대</em>
+</p>
+
+| 데스크톱 아바타 음성 안내 | 음성 입력 | 회의 모드 |
+| :---: | :---: | :---: |
+| <a href="docs/res/screenshots/avatar-speaking.png"><img src="docs/res/screenshots/avatar-speaking.png" alt="자막과 입 모양을 동기화하며 말하는 데스크톱 아바타" width="240"></a> | <a href="docs/res/screenshots/voice-input.png"><img src="docs/res/screenshots/voice-input.png" alt="음성 입력 녹음 중 화면" width="240"></a> | <a href="docs/res/screenshots/meeting.png"><img src="docs/res/screenshots/meeting.png" alt="회의 녹음 중 화면" width="240"></a> |
+
+<p align="center">
+  <a href="docs/res/screenshots/feature-hub.png"><img src="docs/res/screenshots/feature-hub.png" alt="음성 입력과 회의 모드 등의 기능 목록" width="620"></a><br>
+  <em>기능 목록: 기본 단축키는 Win+Alt+H이며 실제 단축키는 설정에서 확인</em>
+</p>
+
+<p align="center">
   <a href="docs/res/screenshots/avatar.png"><img src="docs/res/screenshots/avatar.png" alt="가상 아바타 미리보기" width="800"></a><br>
   <em>가상 아바타와 동작 제어</em>
 </p>

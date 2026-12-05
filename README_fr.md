@@ -28,6 +28,20 @@ Son **mode Cowork** exécute des outils, manipule des fichiers et lance des comm
 ## Aperçu de l'application
 
 <p align="center">
+  <a href="docs/res/screenshots/stage.png"><img src="docs/res/screenshots/stage.png" alt="Présentatrice virtuelle sur la scène en plein écran" width="900"></a><br>
+  <em>Scène en plein écran avec présentatrice virtuelle</em>
+</p>
+
+| Avatar de bureau en train de parler | Saisie vocale | Mode réunion |
+| :---: | :---: | :---: |
+| <a href="docs/res/screenshots/avatar-speaking.png"><img src="docs/res/screenshots/avatar-speaking.png" alt="Avatar de bureau parlant avec sous-titres synchronisés" width="240"></a> | <a href="docs/res/screenshots/voice-input.png"><img src="docs/res/screenshots/voice-input.png" alt="Saisie vocale en cours d'enregistrement" width="240"></a> | <a href="docs/res/screenshots/meeting.png"><img src="docs/res/screenshots/meeting.png" alt="Enregistrement du mode réunion" width="240"></a> |
+
+<p align="center">
+  <a href="docs/res/screenshots/feature-hub.png"><img src="docs/res/screenshots/feature-hub.png" alt="Panneau des fonctions avec saisie vocale et mode réunion" width="620"></a><br>
+  <em>Panneau des fonctions : Win+Alt+H par défaut ; vérifiez le raccourci actif dans les paramètres</em>
+</p>
+
+<p align="center">
   <a href="docs/res/screenshots/avatar.png"><img src="docs/res/screenshots/avatar.png" alt="Aperçu de l'avatar virtuel" width="800"></a><br>
   <em>Avatars virtuels et commandes de mouvement</em>
 </p>
