@@ -33,6 +33,8 @@ At its core is **Cowork mode** — it executes tools, manipulates files, and run
 
 ## App Preview
 
+[Watch the 30-second voice task demo](docs/res/demo/tianlai-voice-task-demo.mp4) to see the spoken request, avatar progress, and Markdown result. The video uses example data and Mandarin narration.
+
 ### Voice mode: chat and tasks
 
 Chat mode keeps the conversation flowing; task mode can carry out requests with tool approvals. Choose the default in voice settings and switch modes during a call.
