@@ -19,6 +19,10 @@
   <a href="README.md">English</a> · <a href="README_zh.md">中文</a> · <a href="README_ja.md">日本語</a> · <a href="README_ko.md">한국어</a> · <a href="README_fr.md">Français</a> · <a href="README_ru.md">Русский</a> · Español
 </p>
 
+<p align="center">
+  <a href="#vista-previa-de-la-aplicación">Ver la demostración</a> · <a href="#inicio-rápido">Ejecutar desde el código fuente</a> · <a href="https://github.com/kuan123/tianlai">Dar una estrella en GitHub</a>
+</p>
+
 ---
 
 **Tianlai** es un asistente personal todo en uno derivado del proyecto de código abierto [LobsterAI](https://github.com/netease-youdao/LobsterAI) de NetEase Youdao y mantenido por la comunidad Tianlai. Ayuda a analizar datos, crear presentaciones y vídeos, redactar documentos, buscar en la web, enviar correos y programar tareas.

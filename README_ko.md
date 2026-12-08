@@ -19,6 +19,10 @@
   <a href="README.md">English</a> · <a href="README_zh.md">中文</a> · <a href="README_ja.md">日本語</a> · 한국어 · <a href="README_fr.md">Français</a> · <a href="README_ru.md">Русский</a> · <a href="README_es.md">Español</a>
 </p>
 
+<p align="center">
+  <a href="#앱-미리보기">기능 미리보기</a> · <a href="#빠른-시작">소스에서 실행</a> · <a href="https://github.com/kuan123/tianlai">GitHub에서 스타 누르기</a>
+</p>
+
 ---
 
 **Tianlai**는 NetEase Youdao가 오픈소스로 공개한 [LobsterAI](https://github.com/netease-youdao/LobsterAI)를 기반으로 Tianlai 커뮤니티가 관리하는 개인 비서 Agent입니다. 데이터 분석, 프레젠테이션 및 동영상 제작, 문서 작성, 웹 검색, 이메일 전송, 작업 예약 등 일상적인 업무를 처리합니다.

@@ -19,6 +19,10 @@
   <a href="README.md">English</a> · <a href="README_zh.md">中文</a> · <a href="README_ja.md">日本語</a> · <a href="README_ko.md">한국어</a> · <a href="README_fr.md">Français</a> · Русский · <a href="README_es.md">Español</a>
 </p>
 
+<p align="center">
+  <a href="#как-выглядит-приложение">Посмотреть демонстрацию</a> · <a href="#быстрый-старт">Запустить из исходного кода</a> · <a href="https://github.com/kuan123/tianlai">Поставить звезду на GitHub</a>
+</p>
+
 ---
 
 **Tianlai** — универсальный персональный агент-помощник на основе открытого проекта [LobsterAI](https://github.com/netease-youdao/LobsterAI) компании NetEase Youdao. Проект поддерживает сообщество Tianlai. Агент помогает анализировать данные, готовить презентации и видео, писать документы, искать информацию в интернете, отправлять письма и планировать задачи.

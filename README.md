@@ -21,6 +21,10 @@
   English · <a href="README_zh.md">中文</a> · <a href="README_ja.md">日本語</a> · <a href="README_ko.md">한국어</a> · <a href="README_fr.md">Français</a> · <a href="README_ru.md">Русский</a> · <a href="README_es.md">Español</a>
 </p>
 
+<p align="center">
+  <a href="#app-preview">See it in action</a> · <a href="#quick-start">Run from source</a> · <a href="https://github.com/kuan123/tianlai">Star on GitHub</a>
+</p>
+
 ---
 
 **Tianlai** is an all-in-one personal assistant Agent derived from NetEase Youdao's open-source [LobsterAI](https://github.com/netease-youdao/LobsterAI) and maintained by the Tianlai community. It works around the clock to handle your everyday tasks — data analysis, making presentations, generating videos, writing documents, searching the web, sending emails, scheduling tasks, and more.
@@ -155,6 +159,8 @@ npm run electron:dev
 ```
 
 The dev server runs at `http://localhost:5175` by default.
+
+To try your first task, configure a model in Settings, switch to voice task mode, and say “Create a Markdown checklist for a weekly review.” The desktop avatar can report progress while the task runs.
 
 For reproducible installs after the lockfile is committed, use `npm ci`. Model API keys are entered in Settings; do not commit exported provider files because they contain encrypted API keys. Choose a unique password when exporting and enter the same password when importing. Exports made by older versions used a fixed built-in password and should be treated as exposed; rotate the included API keys.
 

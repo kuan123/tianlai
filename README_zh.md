@@ -21,6 +21,10 @@
   <a href="README.md">English</a> · 中文 · <a href="README_ja.md">日本語</a> · <a href="README_ko.md">한국어</a> · <a href="README_fr.md">Français</a> · <a href="README_ru.md">Русский</a> · <a href="README_es.md">Español</a>
 </p>
 
+<p align="center">
+  <a href="#应用预览">查看功能演示</a> · <a href="#快速开始">从源码试用</a> · <a href="https://github.com/kuan123/tianlai">在 GitHub 点 Star</a>
+</p>
+
 ---
 
 **Tianlai** 是基于网易有道开源项目 [LobsterAI](https://github.com/netease-youdao/LobsterAI) 二次开发、由天籁社区维护的全场景个人助理 Agent。它 7×24 小时待命，能够帮你完成日常办公中的各类事务 —— 数据分析、制作 PPT、生成视频、撰写文档、搜索信息、收发邮件、定时任务，以及更多。
@@ -155,6 +159,8 @@ npm run electron:dev
 ```
 
 开发服务器默认运行在 `http://localhost:5175`。
+
+第一次试用时，先在设置中配置模型，再切到语音任务模式，说「帮我建一个 Markdown 文件，写一份每周回顾清单」。执行过程中可以通过右下角虚拟人了解进展。
 
 提交锁文件后可使用 `npm ci` 进行可复现安装。模型 API Key 在设置中填写；请勿提交服务商配置导出文件，其中仍包含加密的 API Key。导出时设置独立口令，导入时输入同一口令。旧版本使用内置固定口令的导出文件应视为密钥已暴露，并轮换其中的 API Key。
 
